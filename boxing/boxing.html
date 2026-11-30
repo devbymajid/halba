@@ -2770,6 +2770,10 @@
         margin-top: 16px; width: 100%; border: 0; border-radius: 999px; padding: 11px;
         background: linear-gradient(120deg, #ffb020, #ff7a00); color: #231303; font-weight: 900; font-size: 0.98rem; cursor: pointer;
       }
+      .cup-podium-note {
+        margin: 2px 2px 10px; text-align: center; color: #bcb6de;
+        font-weight: 700; font-size: 0.85rem; line-height: 1.6;
+      }
       .cup-prev {
         margin: 10px 2px 0; padding: 10px 13px; border-radius: 14px;
         background: rgba(255, 176, 32, 0.10); border: 1px solid rgba(255, 176, 32, 0.45);
@@ -5637,6 +5641,12 @@
               <span class="cup-champ-s" id="cupChampionSub"></span>
             </div>
 
+            <div id="cupPodiumZone" hidden>
+              <p class="cup-round">منصة أبطال الأسبوع</p>
+              <div class="lb-podium" id="cupPodium"></div>
+              <p class="cup-podium-note" id="cupPodiumNote"></p>
+            </div>
+
             <div id="cupJoinZone">
               <p class="cup-round">الاشتراك</p>
               <button type="button" class="sec-enter" id="cupJoinBtn">اشترك في بطولة هذا الأسبوع</button>
@@ -7041,7 +7051,9 @@
           "النزول حتى العمق الكامل (92%) — وركاك عند مستوى ركبتيك أو أسفل منهما — يضيف +10 XP أخرى، ثم ارجع إلى الوقوف لإكمال العدّة.": "Going down to full depth (92%) — hips at or below knee level — adds another +10 XP, then return to standing to complete the rep.",
           "يجب أن تبقى ساقاك ظاهرتين داخل الإطار طوال العدّة — اختفاء ساق وسط العدّة يلغيها.": "Your legs must stay visible in the frame throughout the rep — a leg disappearing mid-rep cancels it.",
           "تمرين السكوات — اضغط لفتح التمرين بالكاميرا": "Squat exercise — tap to open the camera exercise",
-          "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Leg strength and balance — full down and full up, correct reps by camera — tap to start"
+          "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Leg strength and balance — full down and full up, correct reps by camera — tap to start",
+          "منصة أبطال الأسبوع": "Weekly champions podium",
+          "رفضت التحدي": "You declined the challenge"
         };
 
         var TX_ES = {
@@ -7617,7 +7629,9 @@
           "النزول حتى العمق الكامل (92%) — وركاك عند مستوى ركبتيك أو أسفل منهما — يضيف +10 XP أخرى، ثم ارجع إلى الوقوف لإكمال العدّة.": "Bajar hasta la profundidad completa (92%) — caderas al nivel de las rodillas o por debajo — suma otros +10 XP; luego vuelve a ponerte de pie para completar la repetición.",
           "يجب أن تبقى ساقاك ظاهرتين داخل الإطار طوال العدّة — اختفاء ساق وسط العدّة يلغيها.": "Tus piernas deben permanecer visibles en el encuadre durante toda la repetición — si una pierna desaparece en medio, la repetición se anula.",
           "تمرين السكوات — اضغط لفتح التمرين بالكاميرا": "Ejercicio de sentadillas — toca para abrir el ejercicio con cámara",
-          "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Fuerza de piernas y equilibrio — bajada completa y subida completa, repeticiones correctas con cámara — toca para empezar"
+          "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Fuerza de piernas y equilibrio — bajada completa y subida completa, repeticiones correctas con cámara — toca para empezar",
+          "منصة أبطال الأسبوع": "Podio de campeones de la semana",
+          "رفضت التحدي": "Rechazaste el desafío"
         };
         var TX_FR = {
           "الإعدادات": "Paramètres",
@@ -8192,7 +8206,9 @@
           "النزول حتى العمق الكامل (92%) — وركاك عند مستوى ركبتيك أو أسفل منهما — يضيف +10 XP أخرى، ثم ارجع إلى الوقوف لإكمال العدّة.": "Descendre jusqu'à la profondeur complète (92%) — hanches au niveau des genoux ou en dessous — ajoute +10 XP supplémentaires, puis reviens debout pour terminer la répétition.",
           "يجب أن تبقى ساقاك ظاهرتين داخل الإطار طوال العدّة — اختفاء ساق وسط العدّة يلغيها.": "Tes jambes doivent rester visibles dans le cadre pendant toute la répétition — une jambe qui disparaît en cours de répétition l'annule.",
           "تمرين السكوات — اضغط لفتح التمرين بالكاميرا": "Exercice de squat — touche pour ouvrir l'exercice caméra",
-          "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Force des jambes et équilibre — descente complète et remontée complète, répétitions correctes par caméra — touche pour commencer"
+          "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Force des jambes et équilibre — descente complète et remontée complète, répétitions correctes par caméra — touche pour commencer",
+          "منصة أبطال الأسبوع": "Podium des champions de la semaine",
+          "رفضت التحدي": "Vous avez refusé le défi"
         };
 
         /* ---------- أنماط الجمل المركّبة (فيها أرقام أو أسماء) ---------- */
@@ -8238,7 +8254,9 @@
           [/^بطل الأسبوع الماضي: (.+)$/, "Last week's champion: $1"],
           [/^جارٍ تحميل: (.+)$/, function (m, inner) { return "Loading: " + (TX[inner] || inner); }],
           [/^ملف (.+)$/, "$1's profile"],
-          [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match vs $1 — press “Start match” when you're ready"]
+          [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match vs $1 — press “Start match” when you're ready"],
+          [/^أرسل (.+) طلب صداقة$/, "$1 sent you a friend request"],
+          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions of the week of $1 · The podium stays up until the next tournament is decided"]
         ];
 
         /* ---------- مقاطع بنيوية داخل جمل مركّبة أطول ---------- */
@@ -8329,7 +8347,9 @@
           [/^بطل الأسبوع الماضي: (.+)$/, "Campeón de la semana pasada: $1"],
           [/^جارٍ تحميل: (.+)$/, function (m, inner) { return "Cargando: " + (TX_ES[inner] || inner); }],
           [/^ملف (.+)$/, "Perfil de $1"],
-          [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Combate contra $1 — pulsa «Iniciar combate» cuando estés listo"]
+          [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Combate contra $1 — pulsa «Iniciar combate» cuando estés listo"],
+          [/^أرسل (.+) طلب صداقة$/, "$1 te envió una solicitud de amistad"],
+          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Campeones de la semana del $1 · El podio se mantiene hasta que se decida el próximo torneo"]
         ];
         var TXF_ES = [
           [/المستوى (\d+)/g, "Nivel $1"],
@@ -8417,7 +8437,9 @@
           [/^بطل الأسبوع الماضي: (.+)$/, "Champion de la semaine dernière : $1"],
           [/^جارٍ تحميل: (.+)$/, function (m, inner) { return "Chargement : " + (TX_FR[inner] || inner); }],
           [/^ملف (.+)$/, "Profil de $1"],
-          [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match contre $1 — appuie sur « Commencer le match » quand tu es prêt"]
+          [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match contre $1 — appuie sur « Commencer le match » quand tu es prêt"],
+          [/^أرسل (.+) طلب صداقة$/, "$1 vous a envoyé une demande d'ami"],
+          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions de la semaine du $1 · Le podium reste affiché jusqu'à la décision du prochain tournoi"]
         ];
         var TXF_FR = [
           [/المستوى (\d+)/g, "Niveau $1"],
@@ -12558,13 +12580,13 @@
                   list.push({ id: doc.id, from: d.from, type: d.type, createdAt: chalTsMs(d.createdAt) });
                 });
                 list.sort(function (a, b) { return a.createdAt - b.createdAt; });
-                chalInList = list;
+                chalInList = list.concat(botChalPending());
                 chalRenderIncoming();
                 /* تحدٍّ جديد لم تظهر نافذته بعد؟ يدخل طابور النوافذ (مرة واحدة لكل تحدٍّ) */
                 list.forEach(function (c) {
                   if (!chalInSeen[c.id]) { chalInSeen[c.id] = true; chalInQueue.push(c); }
                 });
-                if (chalInPopCur && !list.some(function (x) { return x.id === chalInPopCur.id; })) chalInPopClose();
+                if (chalInPopCur && !chalInList.some(function (x) { return x.id === chalInPopCur.id; })) chalInPopClose();
                 else chalInPopNext();
               }, function () {});
           } catch (e) {}
@@ -12654,6 +12676,7 @@
         el("chalInLater").addEventListener("click", chalInPopClose);
         el("chalInPop").addEventListener("click", function (e) { if (e.target === el("chalInPop")) chalInPopClose(); });
         function chalAccept(c) {
+          if (c && c.botLocal) { botChalAccept(c); return; }
           if (!chalGuardOnline()) return;
           if (chalReal || chalRealWait || chalSearch) { showToast("لديك تحدٍّ جارٍ بالفعل"); return; }
           var ref = chalDocRef(c.id);
@@ -12669,6 +12692,7 @@
           }).catch(function () { showToast("تعذّر قبول التحدي — تحقق من الاتصال"); });
         }
         function chalDecline(c) {
+          if (c && c.botLocal) { botChalDecline(c); return; }
           try { chalDocRef(c.id).update({ status: "declined", updatedAt: chalServerTs() }).catch(function () {}); } catch (e) {}
         }
 
@@ -14503,6 +14527,7 @@
               var champ = cupChampionIdx();
               if (champ >= 0) {
                 try { localStorage.setItem(CUP_PREV_LS, JSON.stringify({ name: saved.players[champ].name, me: !!saved.players[champ].me, botId: saved.players[champ].botId || null, key: saved.players[champ].key || null, weekId: saved.weekId })); } catch (e) {}
+                cupPodiumArchive(saved.weekId, cupStandingsData().slice(0, 3).map(function (s) { return s.p; }));
               }
               cupState = keep;
             }
@@ -14513,6 +14538,136 @@
           }
           cupState = saved;
           return cupState;
+        }
+        /* ---------- منصة أبطال الأسبوع: الثلاثة الأوائل تبقى معروضة أسبوعًا ----------
+           عند حسم بطولة أسبوع تُحفظ منصّته (الأول والثاني والثالث) وتظل معروضة
+           طوال الأسبوع التالي، فإذا حُسمت البطولة التالية حلّت منصّتها محلها.
+           إن لم يشترك اللاعب في أسبوع ما، تُحاكى بطولة بوتات حتمية ببذرة ذلك
+           الأسبوع فلا تخلو المنصة أبدًا. */
+        var CUP_PODIUM_LS = "halba_cup_podium_v1";
+        function cupPodiumArchive(weekId, topPlayers) {
+          if (!weekId || !topPlayers || !topPlayers.length) return;
+          var top3 = topPlayers.slice(0, 3).map(function (p) {
+            return { name: p.name, me: !!p.me, botId: p.botId || null, key: p.key || null, xp: p.xp || 0, elo: typeof p.elo === "number" ? p.elo : 1200, char: p.char || null, gender: p.gender || null };
+          });
+          try { localStorage.setItem(CUP_PODIUM_LS, JSON.stringify({ weekId: weekId, top3: top3 })); } catch (e) {}
+        }
+        function cupPodiumRead() {
+          try { var s = localStorage.getItem(CUP_PODIUM_LS); if (s) return JSON.parse(s); } catch (e) {}
+          return null;
+        }
+        /* محاكاة بطولة بوتات كاملة لأسبوع بلا اشتراك: 8 بوتات ببذرة الأسبوع،
+           مباريات إقصائية بنفس منطق السرعة — النتيجة ثابتة لكل أسبوع */
+        function cupPodiumSim(weekId) {
+          var rng = botRng(cupHash("podium:" + weekId));
+          var pool = BOT_PLAYERS.slice();
+          for (var i = pool.length - 1; i > 0; i--) {
+            var j = Math.floor(rng() * (i + 1));
+            var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+          }
+          var picked = pool.slice(0, 14).sort(function (a, b) { return b.xp - a.xp; }).slice(0, 8);
+          function sim(A, B) {
+            var pa = oppPaceMs(A) * (0.85 + rng() * 0.3);
+            var pb = oppPaceMs(B) * (0.85 + rng() * 0.3);
+            var aWins = pa <= pb;
+            var lr = Math.floor(20 * (aWins ? pa : pb) / (aWins ? pb : pa) * (0.88 + rng() * 0.12));
+            if (lr > 19) lr = 19;
+            if (lr < 2) lr = 2 + Math.floor(rng() * 4);
+            return { w: aWins ? A : B, l: aWins ? B : A, lr: lr };
+          }
+          var pairs = [[0, 7], [3, 4], [2, 5], [1, 6]];
+          var sf = pairs.map(function (pr) { return sim(picked[pr[0]], picked[pr[1]]); });
+          var f1 = sim(sf[0].w, sf[1].w), f2 = sim(sf[2].w, sf[3].w);
+          var fin = sim(f1.w, f2.w);
+          var third = (f1.lr >= f2.lr) ? f1.l : f2.l;
+          return [fin.w, fin.l, third];
+        }
+        function cupPodiumData() {
+          var wk = cupWeekInfo();
+          /* بطولة هذا الأسبوع محسومة؟ منصّتها هي المعروضة */
+          if (cupState && cupState.joined && cupChampionIdx() >= 0) {
+            return { weekId: wk.id, top3: cupStandingsData().slice(0, 3).map(function (s) { return s.p; }) };
+          }
+          var lastWeekId = cupIsoDate(new Date(wk.monday.getTime() - 7 * 86400000));
+          var arch = cupPodiumRead();
+          if (arch && arch.weekId === lastWeekId && arch.top3 && arch.top3.length) return arch;
+          var sim = cupPodiumSim(lastWeekId);
+          cupPodiumArchive(lastWeekId, sim);
+          return { weekId: lastWeekId, top3: sim };
+        }
+        function cupPodiumRender() {
+          var zone = el("cupPodiumZone");
+          var box = el("cupPodium");
+          if (!zone || !box) return;
+          var data = cupPodiumData();
+          if (!data || !data.top3 || !data.top3.length) { zone.hidden = true; return; }
+          zone.hidden = false;
+          box.innerHTML = "";
+          function podAva(p, cls) {
+            var ava = document.createElement("span");
+            ava.className = cls;
+            var url = p.char ? charPortraits[p.char] : null;
+            if (url) {
+              ava.classList.add("has-pic");
+              var pc = charById(p.char);
+              var im = document.createElement("img");
+              im.className = "pic";
+              im.src = url;
+              im.alt = pc ? pc.name : "";
+              im.draggable = false;
+              ava.appendChild(im);
+            } else {
+              ava.style.background = lbColor(p.name);
+              ava.textContent = frInitial(p.name);
+            }
+            return ava;
+          }
+          function pod(place, p, rank) {
+            var d = document.createElement("div");
+            d.className = "lb-pod " + place;
+            var ava = podAva(p, "p-ava");
+            var medal = document.createElement("span");
+            medal.className = "p-medal";
+            medal.textContent = rank;
+            ava.appendChild(medal);
+            var nm = document.createElement("span");
+            nm.className = "p-nm";
+            var nmTx = document.createElement("span");
+            nmTx.className = "p-nm-t";
+            nmTx.textContent = p.me ? p.name + " (أنت)" : p.name;
+            nm.appendChild(nmTx);
+            if (isReigningChamp(p)) nm.appendChild(champBadgeEl());
+            appendTitleBadge(nm, p);
+            appendRankBadge(nm, lbElo(p));
+            var x = document.createElement("span");
+            x.className = "p-xp";
+            x.innerHTML = '<span class="p-xp-n">' + p.xp + ' XP</span><span class="p-xp-s">مستوى ' + lbLevel(p.xp) + ' · <span class="elo-g">ELO ' + lbElo(p) + "</span></span>";
+            var bar = document.createElement("span");
+            bar.className = "p-bar";
+            d.appendChild(ava); d.appendChild(nm); d.appendChild(x); d.appendChild(bar);
+            d.setAttribute("role", "button");
+            d.setAttribute("tabindex", "0");
+            d.setAttribute("aria-label", "ملف " + p.name);
+            var open = function () {
+              if (p.me) { closeCupPage(); openMeSheet(); }
+              else openPlayerProfile(p.botId ? (botById(p.botId) || p) : p, "cup");
+            };
+            d.addEventListener("click", open);
+            d.addEventListener("keydown", function (e) {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+            });
+            return d;
+          }
+          var t = data.top3;
+          if (t[1]) box.appendChild(pod("second", t[1], 2));
+          if (t[0]) box.appendChild(pod("first", t[0], 1));
+          if (t[2]) box.appendChild(pod("third", t[2], 3));
+          var note = el("cupPodiumNote");
+          if (note) {
+            var monday = new Date(data.weekId + "T00:00:00Z");
+            var sunday = new Date(monday.getTime() + 6 * 86400000);
+            note.textContent = "أبطال أسبوع " + cupFmtDate(monday) + " — " + cupFmtDate(sunday) + " · تبقى المنصة معروضة حتى تُحسم البطولة التالية";
+          }
         }
         /* بناء الجدول عند الاشتراك: 7 خصوم ببذرة الأسبوع (خلط ثم الأقوى أولًا في
            المصنّفات)، وموضعي مصنّف عشوائي ثابت لهذا الأسبوع */
@@ -14870,6 +15025,7 @@
               prevEl.textContent = "بطل الأسبوع الماضي: " + prev.name + (prev.me ? " — هذا أنت!" : "");
             } else prevEl.hidden = true;
           }
+          cupPodiumRender();
           var offEl = el("cupOfflineNote");
           if (offEl) offEl.hidden = !(!fbDb || cupFsState === "err" || (typeof navigator !== "undefined" && navigator.onLine === false));
           var er = el("cupEntriesRow");
@@ -15116,7 +15272,57 @@
           { id: "bot47", name: "Winry", gender: "female", char: "hatsune", xp: 1620, elo: 1070 },
           { id: "bot48", name: "Faye", gender: "female", char: "sara", xp: 5100, elo: 1295 },
           { id: "bot49", name: "Rei", gender: "female", char: "hatsune", xp: 260, elo: 870 },
-          { id: "bot50", name: "Asuka", gender: "female", char: "sara", xp: 800, elo: 970 }
+          { id: "bot50", name: "Asuka", gender: "female", char: "sara", xp: 800, elo: 970 },
+          { id: "bot51", name: "Sanji", gender: "male", char: "toji", xp: 6400, elo: 1360 },
+          { id: "bot52", name: "Ace", gender: "male", char: "gojo", xp: 8800, elo: 1480 },
+          { id: "bot53", name: "Shanks", gender: "male", char: "toji", xp: 10200, elo: 1530 },
+          { id: "bot54", name: "Law", gender: "male", char: "gojo", xp: 5400, elo: 1300 },
+          { id: "bot55", name: "Marco", gender: "male", char: "toji", xp: 3900, elo: 1220 },
+          { id: "bot56", name: "Jiraiya", gender: "male", char: "gojo", xp: 7600, elo: 1430 },
+          { id: "bot57", name: "Gaara", gender: "male", char: "toji", xp: 4800, elo: 1270 },
+          { id: "bot58", name: "Neji", gender: "male", char: "gojo", xp: 2900, elo: 1160 },
+          { id: "bot59", name: "Lee", gender: "male", char: "toji", xp: 3400, elo: 1190 },
+          { id: "bot60", name: "Shikamaru", gender: "male", char: "gojo", xp: 2100, elo: 1110 },
+          { id: "bot61", name: "Minato", gender: "male", char: "toji", xp: 9800, elo: 1510 },
+          { id: "bot62", name: "Madara", gender: "male", char: "gojo", xp: 11200, elo: 1585 },
+          { id: "bot63", name: "Boruto", gender: "male", char: "toji", xp: 1500, elo: 1040 },
+          { id: "bot64", name: "Kawaki", gender: "male", char: "gojo", xp: 2600, elo: 1140 },
+          { id: "bot65", name: "Asta", gender: "male", char: "toji", xp: 4400, elo: 1255 },
+          { id: "bot66", name: "Yuno", gender: "male", char: "gojo", xp: 4100, elo: 1240 },
+          { id: "bot67", name: "Natsu", gender: "male", char: "toji", xp: 5800, elo: 1330 },
+          { id: "bot68", name: "Gray", gender: "male", char: "gojo", xp: 3700, elo: 1210 },
+          { id: "bot69", name: "Laxus", gender: "male", char: "toji", xp: 6900, elo: 1390 },
+          { id: "bot70", name: "Meliodas", gender: "male", char: "gojo", xp: 9200, elo: 1495 },
+          { id: "bot71", name: "Ban", gender: "male", char: "toji", xp: 6300, elo: 1355 },
+          { id: "bot72", name: "Escanor", gender: "male", char: "gojo", xp: 8600, elo: 1470 },
+          { id: "bot73", name: "Kaneki", gender: "male", char: "toji", xp: 5200, elo: 1290 },
+          { id: "bot74", name: "Arima", gender: "male", char: "gojo", xp: 7800, elo: 1440 },
+          { id: "bot75", name: "Yuji", gender: "male", char: "toji", xp: 3100, elo: 1175 },
+          { id: "bot76", name: "Hancock", gender: "female", char: "hatsune", xp: 8100, elo: 1450 },
+          { id: "bot77", name: "Perona", gender: "female", char: "sara", xp: 2300, elo: 1125 },
+          { id: "bot78", name: "Vivi", gender: "female", char: "hatsune", xp: 1700, elo: 1065 },
+          { id: "bot79", name: "Temari", gender: "female", char: "sara", xp: 4600, elo: 1265 },
+          { id: "bot80", name: "Tenten", gender: "female", char: "hatsune", xp: 1900, elo: 1085 },
+          { id: "bot81", name: "Ino", gender: "female", char: "sara", xp: 2800, elo: 1155 },
+          { id: "bot82", name: "Kushina", gender: "female", char: "hatsune", xp: 5900, elo: 1335 },
+          { id: "bot83", name: "Sarada", gender: "female", char: "sara", xp: 3200, elo: 1180 },
+          { id: "bot84", name: "Himawari", gender: "female", char: "hatsune", xp: 950, elo: 985 },
+          { id: "bot85", name: "Noelle", gender: "female", char: "sara", xp: 5100, elo: 1285 },
+          { id: "bot86", name: "Mimosa", gender: "female", char: "hatsune", xp: 2400, elo: 1135 },
+          { id: "bot87", name: "Vanessa", gender: "female", char: "sara", xp: 3600, elo: 1205 },
+          { id: "bot88", name: "Diane", gender: "female", char: "hatsune", xp: 6700, elo: 1375 },
+          { id: "bot89", name: "Elizabeth", gender: "female", char: "sara", xp: 4200, elo: 1245 },
+          { id: "bot90", name: "Merlin", gender: "female", char: "hatsune", xp: 7300, elo: 1415 },
+          { id: "bot91", name: "Elaine", gender: "female", char: "sara", xp: 1300, elo: 1025 },
+          { id: "bot92", name: "Touka", gender: "female", char: "hatsune", xp: 5600, elo: 1315 },
+          { id: "bot93", name: "Rize", gender: "female", char: "sara", xp: 4700, elo: 1275 },
+          { id: "bot94", name: "Maki", gender: "female", char: "hatsune", xp: 6200, elo: 1345 },
+          { id: "bot95", name: "Nobara", gender: "female", char: "sara", xp: 3500, elo: 1195 },
+          { id: "bot96", name: "Mei", gender: "female", char: "hatsune", xp: 5400, elo: 1305 },
+          { id: "bot97", name: "Utahime", gender: "female", char: "sara", xp: 2700, elo: 1145 },
+          { id: "bot98", name: "Shoko", gender: "female", char: "hatsune", xp: 3800, elo: 1215 },
+          { id: "bot99", name: "Yor", gender: "female", char: "sara", xp: 8400, elo: 1465 },
+          { id: "bot100", name: "Anya", gender: "female", char: "hatsune", xp: 1100, elo: 1005 }
         ];
         /* إيقاع عدّات البوت حسب مستواه: سهل ≈ عدّة/3ث، متوسط ≈ عدّة/2.2ث، صعب ≈ عدّة/1.6ث */
         var BOT_PACE = { easy: 3000, medium: 2200, hard: 1600 };
@@ -15191,7 +15397,7 @@
           return {
             name: b.name, key: "bot:" + b.id, xp: b.xp, elo: b.elo,
             bot: true, botId: b.id, char: b.char, gender: b.gender,
-            online: false, friend: false
+            online: false, friend: false, wins: 0, losses: 0
           };
         });
         function botById(id) {
@@ -15218,6 +15424,227 @@
             if (rs && !rs.hidden) renderLeaderboard();
           }
         }, 60000);
+
+        /* ================= حياة البوتات: تقدّم وصداقات وتحديات =================
+           البوتات لاعبون محليون بالكامل (لا مستندات Firestore أبدًا)، لكنهم يعيشون:
+           يلعبون مباريات ضد بعضهم كل يوم فتتحرك XP وELO والانتصارات والهزائم،
+           يرسلون طلبات صداقة وتحديات إلى اللاعب، ولهم أصدقاء من البوتات.
+           كل شيء حتمي ببذرة اليوم (نفس اليوم = نفس الأحداث) ومحفوظ في
+           localStorage، فتتقدم أرقامهم مع مرور الأيام كاللاعبين الحقيقيين. */
+        var BOT_STATE_LS = "halba_bot_state_v1";
+        var BOT_SOCIAL_LS = "halba_bot_social_v1";
+        var BOT_DAY_MS = 86400000;
+        function botDayNum() { return Math.floor(Date.now() / BOT_DAY_MS); }
+        /* سجل بداية لكل بوت (نفس صيغة frRecord) حتى لا تبدأ ملفاتهم من الصفر */
+        function botSeedRecord(b) {
+          var h = 0, s = b.name || "";
+          for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+          var m = 6 + (h % 40) + Math.floor((b.xp || 0) / 220);
+          var w = Math.round(m * (0.35 + (h % 40) / 100));
+          if (w > m) w = m;
+          return { w: w, l: m - w };
+        }
+        function botStateLoad() {
+          var st = null;
+          try { var s = localStorage.getItem(BOT_STATE_LS); if (s) st = JSON.parse(s); } catch (e) { st = null; }
+          if (!st || typeof st !== "object" || !st.bots) st = { day: 0, bots: {} };
+          BOT_PLAYERS.forEach(function (b) {
+            var saved = st.bots[b.botId];
+            if (saved) {
+              if (typeof saved.xp === "number") b.xp = saved.xp;
+              if (typeof saved.elo === "number") b.elo = saved.elo;
+              b.wins = typeof saved.w === "number" ? saved.w : 0;
+              b.losses = typeof saved.l === "number" ? saved.l : 0;
+            } else {
+              var rec = botSeedRecord(b);
+              b.wins = rec.w; b.losses = rec.l;
+            }
+          });
+          return st;
+        }
+        function botStateSave(st) {
+          BOT_PLAYERS.forEach(function (b) {
+            st.bots[b.botId] = { xp: b.xp, elo: b.elo, w: b.wins || 0, l: b.losses || 0 };
+          });
+          try { localStorage.setItem(BOT_STATE_LS, JSON.stringify(st)); } catch (e) {}
+        }
+        var botState = botStateLoad();
+        /* أصدقاء كل بوت من البوتات: 4–8 أصدقاء ثابتون ببذرة معرّفه */
+        function botFriendsOf(botId) {
+          var rng = botRng(cupHash("bf:" + botId));
+          var pool = BOT_PLAYERS.filter(function (b) { return b.botId !== botId; });
+          var out = [];
+          var n = 4 + Math.floor(rng() * 5);
+          var guard = 0;
+          while (out.length < n && guard++ < 60) {
+            var c = pool[Math.floor(rng() * pool.length)];
+            if (c && out.indexOf(c.botId) === -1) out.push(c.botId);
+          }
+          return out;
+        }
+        BOT_PLAYERS.forEach(function (b) { b.botFriends = botFriendsOf(b.botId); });
+        /* مباراة بوت ضد بوت: سباق إلى 20 عدّة بإيقاع المستوى (نفس منطق محاكاة
+           البطولة) — الفائز +200 XP والخاسر +5 عن كل عدّة، وELO بنظام K=32 */
+        function botSimMatch(A, B, rng) {
+          var pa = oppPaceMs(A) * (0.85 + rng() * 0.3);
+          var pb = oppPaceMs(B) * (0.85 + rng() * 0.3);
+          var aWins = pa <= pb;
+          var loserReps = Math.floor(20 * (aWins ? pa : pb) / (aWins ? pb : pa) * (0.88 + rng() * 0.12));
+          if (loserReps > 19) loserReps = 19;
+          if (loserReps < 2) loserReps = 2 + Math.floor(rng() * 4);
+          var W = aWins ? A : B, L = aWins ? B : A;
+          W.wins = (W.wins || 0) + 1; L.losses = (L.losses || 0) + 1;
+          W.xp += 200; L.xp += loserReps * 5;
+          var dW = eloDelta(W.elo, L.elo, 1), dL = eloDelta(L.elo, W.elo, 0);
+          W.elo = Math.max(100, Math.min(2400, W.elo + dW));
+          L.elo = Math.max(100, Math.min(2400, L.elo + dL));
+        }
+        /* يوم كامل من حياة البوتات: أنشط 24 بوتًا في ترتيب اليوم يلعبون 12 مباراة،
+           والأصدقاء مفضَّلون خصومًا — كل شيء ببذرة التاريخ فلا يتغير بإعادة التحميل */
+        function botSimDay(dayDate) {
+          var rng = botRng(botDaySeed(dayDate) * 7 + 13);
+          var order = botDayOrder(dayDate).slice(0, 24);
+          var active = order.map(botById).filter(Boolean);
+          var used = {};
+          var matches = 0;
+          for (var i = 0; i < active.length && matches < 12; i++) {
+            var A = active[i];
+            if (used[A.botId]) continue;
+            var B = null;
+            if (rng() < 0.6 && A.botFriends) {
+              var fr = A.botFriends.filter(function (id) { return !used[id] && order.indexOf(id) !== -1; });
+              if (fr.length) B = botById(fr[Math.floor(rng() * fr.length)]);
+            }
+            if (!B) {
+              for (var j = 0; j < active.length; j++) {
+                if (active[j] !== A && !used[active[j].botId]) { B = active[j]; break; }
+              }
+            }
+            if (!B) break;
+            used[A.botId] = true; used[B.botId] = true;
+            botSimMatch(A, B, rng);
+            matches++;
+          }
+        }
+        /* استدراك الأيام الفائتة (7 أيام كحد أقصى) ثم حفظ الحالة */
+        function botSimCatchUp() {
+          var today = botDaySeed(new Date());
+          if (!botState.day) { botState.day = today; botStateSave(botState); return; }
+          if (botState.day >= today) return;
+          var cur = new Date(); cur.setHours(12, 0, 0, 0);
+          var days = [];
+          while (botDaySeed(cur) > botState.day && days.length < 7) {
+            days.unshift(new Date(cur.getTime()));
+            cur = new Date(cur.getTime() - BOT_DAY_MS);
+          }
+          days.forEach(botSimDay);
+          botState.day = today;
+          botStateSave(botState);
+        }
+        botSimCatchUp();
+        /* ---------- طلبات صداقة البوتات إلى اللاعب ----------
+           كل يوم يرسل 3 بوتات طلبات (بذرة التاريخ)؛ من رُفض لا يعيد الطلب قبل
+           3 أيام، وصداقات اللاعب مع البوتات محفوظة فلا تضيع بإعادة التحميل */
+        function botSocialLoad() {
+          var so = null;
+          try { var s = localStorage.getItem(BOT_SOCIAL_LS); if (s) so = JSON.parse(s); } catch (e) { so = null; }
+          if (!so || typeof so !== "object") so = { friends: {}, declined: {}, reqDay: {}, chalBlock: "" };
+          if (!so.friends) so.friends = {};
+          if (!so.declined) so.declined = {};
+          if (!so.reqDay) so.reqDay = {};
+          return so;
+        }
+        var botSocial = botSocialLoad();
+        function botSocialSave() {
+          try { localStorage.setItem(BOT_SOCIAL_LS, JSON.stringify(botSocial)); } catch (e) {}
+        }
+        BOT_PLAYERS.forEach(function (b) { if (botSocial.friends[b.botId]) b.friend = true; });
+        function botSocialPersistAll() {
+          var changed = false;
+          BOT_PLAYERS.forEach(function (b) {
+            if (b.friend && !botSocial.friends[b.botId]) { botSocial.friends[b.botId] = true; changed = true; }
+          });
+          if (changed) botSocialSave();
+        }
+        var botReqToasted = {};
+        function botReqTick(silent) {
+          var dayNum = botDayNum();
+          var pending = 0;
+          BOT_PLAYERS.forEach(function (b) { if (b.reqIn && !b.friend) pending++; });
+          var order = botDayOrder(new Date());
+          var sent = 0;
+          for (var i = 0; i < order.length && sent < 3; i++) {
+            var b = botById(order[i]);
+            if (!b || b.friend || b.reqIn || b.reqOut) continue;
+            var dec = botSocial.declined[b.botId];
+            if (typeof dec === "number" && dayNum - dec < 3) continue;
+            if (botSocial.reqDay[b.botId] === dayNum) { b.reqIn = true; sent++; continue; }
+            if (pending >= 6) continue;
+            b.reqIn = true;
+            botSocial.reqDay[b.botId] = dayNum;
+            sent++; pending++;
+            if (!silent && accountName && !botReqToasted[b.botId] && !(pu && pu.open) && !(wk && wk.open)) {
+              botReqToasted[b.botId] = true;
+              showToast("أرسل " + b.name + " طلب صداقة");
+            }
+          }
+          botSocialSave();
+          var fs = el("friendsSheet");
+          if (fs && !fs.hidden) renderFriends();
+        }
+        /* ---------- تحديات البوتات إلى اللاعب ----------
+           في كل كتلة ساعتين قد يتحدّى بوت متصلٌ اللاعبَ (الأصدقاء أولًا)؛
+           التحدي محلي بالكامل ويظهر في نافذة التحدي الوارد وقسم «تحديات واردة»
+           نفسها، وينتهي بعد 10 دقائق كالتحديات الحقيقية تمامًا */
+        var botChalCur = null;
+        function botChalPending() {
+          if (!botChalCur) return [];
+          if (chalExpired(botChalCur, Date.now())) { botChalCur = null; return []; }
+          return [botChalCur];
+        }
+        function botChalTick() {
+          if (!accountName) return;
+          if (botChalCur && !chalExpired(botChalCur, Date.now())) return;
+          botChalCur = null;
+          var now = new Date();
+          var blockKey = botDayNum() + ":" + Math.floor(now.getHours() / 2);
+          if (botSocial.chalBlock === blockKey) return;
+          var rng = botRng(botDaySeed(now) * 31 + Math.floor(now.getHours() / 2) * 7 + 5);
+          if (rng() < 0.45) { botSocial.chalBlock = blockKey; botSocialSave(); return; }
+          var online = BOT_PLAYERS.filter(function (b) { return b.online; });
+          if (!online.length) return;
+          var friends = online.filter(function (b) { return b.friend; });
+          var pool = (friends.length && rng() < 0.7) ? friends : online;
+          var bot = pool[Math.floor(rng() * pool.length)];
+          var types = ["pushup", "pushup", "squat", "walk", "run"];
+          var type = types[Math.floor(rng() * types.length)];
+          botChalCur = { id: "botchal:" + bot.botId + ":" + blockKey, from: bot.key, type: type, createdAt: Date.now(), botLocal: true };
+          botSocial.chalBlock = blockKey;
+          botSocialSave();
+          if (chalInList.indexOf(botChalCur) === -1) chalInList.push(botChalCur);
+          chalRenderIncoming();
+          if (!chalInSeen[botChalCur.id]) { chalInSeen[botChalCur.id] = true; chalInQueue.push(botChalCur); }
+          chalInPopNext();
+        }
+        function botChalRemove(c) {
+          if (botChalCur && c && botChalCur.id === c.id) botChalCur = null;
+          chalInList = chalInList.filter(function (x) { return !c || x.id !== c.id; });
+          chalRenderIncoming();
+        }
+        function botChalAccept(c) {
+          var bot = chalPlayerByKey(c.from);
+          botChalRemove(c);
+          if (!bot || !bot.botId) return;
+          if (c.type === "walk" || c.type === "run") startBotStepsMatch(bot, c.type, true);
+          else startBotMatch(bot, true, c.type);
+        }
+        function botChalDecline(c) {
+          botChalRemove(c);
+          showToast("رفضت التحدي");
+        }
+        botReqTick(true);
+        setTimeout(botChalTick, 8000);
+        setInterval(function () { botSimCatchUp(); botReqTick(false); botChalTick(); }, 60000);
 
         /* ---------- التصنيف العالمي: كل اللاعبين مرتبين من الأول إلى الأخير حسب ELO ----------
            الترتيب بتصنيف ELO وحده: الفوز في المباريات يرفع ELO فيصعد اللاعب،
@@ -16829,6 +17256,7 @@
           FR_SUGGESTED = FR_PLAYERS.filter(function (p) { return !p.friend; });
           /* في الوضع الحي: المقترحون المعروضون 10 فقط مهما كبرت قائمة اللاعبين */
           if (frLive) FR_SUGGESTED = FR_SUGGESTED.slice(0, 10);
+          botSocialPersistAll();
         }
         frSyncLists();
         /* لعبت معهم: 10 لاعبين بالضبط، وبياناتهم (النقاط وحالة الاتصال) من المصدر الواحد نفسه */
@@ -17183,6 +17611,7 @@
           if (!p) return;
           if (frGuestRealBlock(p)) return;
           p.reqIn = false;
+          if (p.bot) { botSocial.declined[p.botId] = botDayNum(); botSocialSave(); }
           if (!frIsLocalPeer(p)) {
             var myKey = fbMyKey();
             if (myKey) {
