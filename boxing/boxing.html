@@ -1342,6 +1342,46 @@
       .adm-video-wrap { margin-top: 10px; }
       .adm-video-wrap video { width: 100%; max-height: 320px; background: #000; border-radius: 12px; }
       .adm-watch-btn { flex: none; }
+      /* ---------- صفحة المسؤول الكاملة ---------- */
+      .adm-page { position: fixed; inset: 0; z-index: 60; background: linear-gradient(180deg, #151538 0%, #0d0d24 100%); display: flex; flex-direction: column; }
+      .adm-page[hidden] { display: none; }
+      .adm-page-head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .adm-page-head h3 { flex: 1; margin: 0; font-size: 1.25rem; font-weight: 900; text-align: center; }
+      .adm-head-btn { flex: none; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid #3d3191; background: #1b1742; color: #fff; font-family: inherit; font-weight: 800; cursor: pointer; }
+      .adm-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px 4px; }
+      .adm-tab { flex: none; min-height: 38px; padding: 6px 14px; border-radius: 999px; border: 1px solid #352a75; background: #1b1742; color: #cdc6ec; font-family: inherit; font-weight: 800; cursor: pointer; }
+      .adm-tab.on { background: linear-gradient(135deg, #2a1c5e, #3d2f8a); color: #fff; border-color: #5548b8; }
+      .adm-page-body { flex: 1; overflow-y: auto; padding: 8px 14px 28px; }
+      .adm-stats5 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 4px; }
+      .adm-search { width: 100%; box-sizing: border-box; margin: 8px 0; padding: 11px 14px; border-radius: 12px; border: 1.5px solid #3d3191; background: rgba(13,10,36,.6); color: #fff; font-family: inherit; font-size: 15px; }
+      .adm-rowbtn { cursor: pointer; }
+      .adm-detail { margin-top: 12px; border: 1.5px solid #3d3191; border-radius: 14px; padding: 14px; background: rgba(27,23,66,.55); }
+      .adm-detail h4 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 900; }
+      .adm-kv { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.06); }
+      .adm-kv span { opacity: .75; }
+      .adm-kv b { font-weight: 800; text-align: end; word-break: break-all; }
+      .adm-edit-row { display: flex; gap: 8px; margin-top: 10px; }
+      .adm-edit-row label { flex: 1; font-size: 12px; font-weight: 700; opacity: .85; }
+      .adm-edit-row input { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 9px 10px; border-radius: 10px; border: 1.5px solid #3d3191; background: rgba(13,10,36,.6); color: #fff; font-family: inherit; }
+      .adm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .adm-act { min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1px solid #3d3191; background: #1b1742; color: #fff; font-family: inherit; font-weight: 800; cursor: pointer; }
+      .adm-act.danger { border-color: rgba(255,90,80,.55); background: rgba(64,20,20,.55); color: #ffb3ab; }
+      .adm-act.primary { background: linear-gradient(135deg, #2a1c5e, #3d2f8a); border-color: #5548b8; }
+      .adm-badge-banned { color: #ffb3ab; font-weight: 800; }
+      .adm-badge-admin { color: #b9f4c9; font-weight: 800; }
+      .adm-msg { padding: 8px 2px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 13px; }
+      .adm-msg .adm-meta { opacity: .75; font-size: 12px; }
+      .adm-del-msg { margin-inline-start: 8px; border: 1px solid rgba(255,90,80,.55); background: rgba(64,20,20,.55); color: #ffb3ab; border-radius: 999px; padding: 3px 10px; font-family: inherit; font-weight: 800; cursor: pointer; }
+      .adm-form label { display: block; font-size: 13px; font-weight: 800; margin-top: 12px; }
+      .adm-form input, .adm-form textarea, .adm-form select { width: 100%; box-sizing: border-box; margin-top: 5px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #3d3191; background: rgba(13,10,36,.6); color: #fff; font-family: inherit; font-size: 15px; }
+      .adm-confirm { position: fixed; inset: 0; z-index: 80; background: rgba(4,4,14,.7); display: flex; align-items: center; justify-content: center; padding: 20px; }
+      .adm-confirm[hidden] { display: none; }
+      .adm-confirm-box { background: #1b1742; border: 1.5px solid #3d3191; border-radius: 16px; padding: 18px; max-width: 420px; width: 100%; }
+      .adm-confirm-box p { margin: 0 0 14px; font-weight: 700; line-height: 1.7; }
+      .ban-notice { position: fixed; inset: 0; z-index: 9999; background: rgba(4,4,14,.94); display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+      .ban-notice[hidden] { display: none; }
+      .ban-notice h3 { font-size: 1.6rem; font-weight: 900; color: #ffb3ab; margin: 0 0 10px; }
+      .ban-notice p { color: #cdc6ec; font-weight: 600; line-height: 1.7; margin: 0 0 16px; }
 
       /* صف تنقّل داخل الإعدادات (يفتح ورقة «تعديل الملف الشخصي») */
       .set-navrow {
@@ -4856,36 +4896,87 @@
           </div>
         </div>
 
-        <!-- لوحة تحكم المسؤول: تظهر فقط لمن لديه مستند في admins -->
-        <div class="hm-sheet-wrap" id="adminSheet" hidden>
-          <div class="hm-sheet" role="dialog" aria-label="لوحة تحكم المسؤول">
-            <button type="button" class="hm-sheet-x" data-close-sheet="adminSheet" aria-label="إغلاق">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
-            </button>
+        <!-- صفحة تحكم المسؤول الكاملة: تظهر فقط لمن لديه مستند في admins -->
+        <div class="adm-page" id="adminPage" hidden>
+          <div class="adm-page-head">
+            <button type="button" class="adm-head-btn" id="admBackBtn">رجوع</button>
             <h3>لوحة تحكم المسؤول</h3>
-            <p class="sheet-sub">نظرة عامة على اللاعبين والبث المباشر</p>
-
-            <div class="adm-stats">
-              <div class="adm-stat"><b id="admStatPlayers">–</b><span>إجمالي اللاعبين</span></div>
-              <div class="adm-stat"><b id="admStatOnline">–</b><span>متصلون الآن</span></div>
-              <div class="adm-stat"><b id="admStatLive">–</b><span>بث مباشر الآن</span></div>
+            <button type="button" class="adm-head-btn" id="admRefreshBtn">تحديث</button>
+          </div>
+          <div class="adm-tabs" role="tablist">
+            <button type="button" class="adm-tab on" data-adm-tab="stats">نظرة عامة</button>
+            <button type="button" class="adm-tab" data-adm-tab="players">اللاعبون</button>
+            <button type="button" class="adm-tab" data-adm-tab="emails">البريد الإلكتروني</button>
+            <button type="button" class="adm-tab" data-adm-tab="live">البث المباشر</button>
+            <button type="button" class="adm-tab" data-adm-tab="chats">المحادثات</button>
+            <button type="button" class="adm-tab" data-adm-tab="notif">إرسال إشعار</button>
+          </div>
+          <div class="adm-page-body">
+            <section id="admTabStats">
+              <div class="adm-stats5">
+                <div class="adm-stat"><b id="admStatPlayers">–</b><span>إجمالي اللاعبين</span></div>
+                <div class="adm-stat"><b id="admStatOnline">–</b><span>متصلون الآن</span></div>
+                <div class="adm-stat"><b id="admStatLive">–</b><span>بث مباشر الآن</span></div>
+                <div class="adm-stat"><b id="admStatChal">–</b><span>تحديات معلّقة</span></div>
+                <div class="adm-stat"><b id="admStatChats">–</b><span>المحادثات</span></div>
+              </div>
+            </section>
+            <section id="admTabPlayers" hidden>
+              <input type="search" class="adm-search" id="admSearch" placeholder="ابحث عن لاعب بالاسم…" />
+              <div id="admPlayers"><p class="adm-empty">جارٍ التحميل…</p></div>
+              <div class="adm-detail" id="admPlayerDetail" hidden></div>
+            </section>
+            <section id="admTabEmails" hidden>
+              <div id="admEmails"><p class="adm-empty">جارٍ التحميل…</p></div>
+            </section>
+            <section id="admTabLive" hidden>
+              <div id="admStreams"><p class="adm-empty">جارٍ التحميل…</p></div>
+              <div class="adm-video-wrap" id="admVideoWrap" hidden>
+                <video id="admVideo" autoplay playsinline></video>
+                <p class="adm-empty" id="admWatchNote"></p>
+                <button type="button" class="hm-sheet-close" id="admStopWatchBtn">إيقاف المشاهدة</button>
+              </div>
+            </section>
+            <section id="admTabChats" hidden>
+              <div id="admChats"><p class="adm-empty">جارٍ التحميل…</p></div>
+              <div class="adm-detail" id="admChatDetail" hidden></div>
+            </section>
+            <section id="admTabNotif" hidden>
+              <div class="adm-form">
+                <label for="admNotifTitle">عنوان الإشعار</label>
+                <input type="text" id="admNotifTitle" maxlength="80" />
+                <label for="admNotifBody">نص الإشعار</label>
+                <textarea id="admNotifBody" rows="3" maxlength="300"></textarea>
+                <label for="admNotifTarget">إلى من؟</label>
+                <select id="admNotifTarget">
+                  <option value="all">جميع اللاعبين</option>
+                  <option value="one">لاعب محدد</option>
+                </select>
+                <label for="admNotifKey" id="admNotifKeyLab" hidden>اسم المستخدم</label>
+                <input type="text" id="admNotifKey" hidden />
+                <div class="adm-actions">
+                  <button type="button" class="adm-act primary" id="admNotifSend">إرسال الإشعار</button>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="adm-confirm" id="admConfirm" hidden>
+            <div class="adm-confirm-box">
+              <p id="admConfirmMsg"></p>
+              <div class="adm-actions">
+                <button type="button" class="adm-act danger" id="admConfirmYes">تأكيد</button>
+                <button type="button" class="adm-act" id="admConfirmNo">إلغاء</button>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <p class="set-sec adm-sec">البث المباشر</p>
-            <div id="admStreams"><p class="adm-empty">جارٍ التحميل…</p></div>
-            <div class="adm-video-wrap" id="admVideoWrap" hidden>
-              <video id="admVideo" autoplay playsinline></video>
-              <p class="adm-empty" id="admWatchNote"></p>
-              <button type="button" class="hm-sheet-close" id="admStopWatchBtn">إيقاف المشاهدة</button>
-            </div>
-
-            <p class="set-sec adm-sec">اللاعبون</p>
-            <div id="admPlayers"><p class="adm-empty">جارٍ التحميل…</p></div>
-
-            <p class="set-sec adm-sec">البريد الإلكتروني للاعبين</p>
-            <div id="admEmails"><p class="adm-empty">جارٍ التحميل…</p></div>
-
-            <button type="button" class="hm-sheet-close" data-close-sheet="adminSheet">إغلاق</button>
+        <!-- إشعار الحظر: يغطي الشاشة كاملة للاعب المحظور -->
+        <div class="ban-notice" id="banNotice" hidden>
+          <div>
+            <h3>حسابك محظور</h3>
+            <p>تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.</p>
+            <button type="button" class="adm-act" id="banLogoutBtn">تسجيل الخروج</button>
           </div>
         </div>
 
@@ -7133,7 +7224,64 @@
           "تعذّر تحميل هذا القسم": "Could not load this section",
           "لا توجد بيانات بعد": "No data yet",
           "تمرين": "Exercise",
-          "عدّات": "Reps"
+          "عدّات": "Reps",
+          "نظرة عامة": "Overview",
+          "اللاعبون": "Players",
+          "المحادثات": "Chats",
+          "إرسال إشعار": "Send notification",
+          "تحديات معلّقة": "Pending challenges",
+          "ابحث عن لاعب بالاسم…": "Search a player by name…",
+          "اسم المستخدم": "Username",
+          "المعرّف": "ID",
+          "الشخصية": "Character",
+          "انتصارات / هزائم": "Wins / Losses",
+          "الحالة": "Status",
+          "نشط": "Active",
+          "محظور": "Banned",
+          "مسؤول": "Admin",
+          "نعم": "Yes",
+          "لا": "No",
+          "حفظ التعديلات": "Save changes",
+          "حظر اللاعب": "Ban player",
+          "إلغاء الحظر": "Unban",
+          "إرسال رابط إعادة تعيين كلمة المرور": "Send password reset link",
+          "تعيين مسؤولًا": "Make admin",
+          "إلغاء المسؤولية": "Remove admin",
+          "حذف اللاعب": "Delete player",
+          "عنوان الإشعار": "Notification title",
+          "نص الإشعار": "Notification text",
+          "إلى من؟": "To whom?",
+          "جميع اللاعبين": "All players",
+          "لاعب محدد": "A specific player",
+          "حسابك محظور": "Your account is banned",
+          "تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.": "This account has been banned by the game administration, and you cannot play or train right now.",
+          "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب.": "Ban this player? They will not be able to play or train.",
+          "إلغاء حظر هذا اللاعب؟": "Unban this player?",
+          "حذف هذا اللاعب نهائيًا؟ لا يمكن التراجع.": "Delete this player permanently? This cannot be undone.",
+          "إلغاء مسؤولية هذا اللاعب؟": "Remove this player's admin role?",
+          "تعيين هذا اللاعب مسؤولًا؟": "Make this player an admin?",
+          "حذف هذه الرسالة نهائيًا؟": "Delete this message permanently?",
+          "تأكيد": "Confirm",
+          "إلغاء": "Cancel",
+          "حذف": "Delete",
+          "تحديث": "Refresh",
+          "رجوع": "Back",
+          "تعذّر — القاعدة غير منشورة بعد": "Could not — the rule is not published yet",
+          "أدخل قيمًا صحيحة": "Enter valid values",
+          "تم الحفظ": "Saved",
+          "تم حظر اللاعب": "Player banned",
+          "تم إلغاء الحظر": "Ban removed",
+          "تم حذف اللاعب": "Player deleted",
+          "لا يوجد بريد إلكتروني مسجل لهذا اللاعب": "No email registered for this player",
+          "تم إرسال رابط إعادة التعيين": "Reset link sent",
+          "لا يوجد معرّف لهذا اللاعب": "No ID for this player",
+          "لا يمكنك إلغاء مسؤولية نفسك": "You cannot remove your own admin role",
+          "تم إلغاء المسؤولية": "Admin role removed",
+          "تم تعيين المسؤول": "Admin granted",
+          "تم حذف الرسالة": "Message deleted",
+          "أدخل عنوان الإشعار ونصه": "Enter the notification title and text",
+          "أدخل اسم المستخدم": "Enter the username",
+          "تم إرسال الإشعار": "Notification sent"
         };
 
         var TX_ES = {
@@ -7734,7 +7882,64 @@
           "تعذّر تحميل هذا القسم": "No se pudo cargar esta sección",
           "لا توجد بيانات بعد": "Aún no hay datos",
           "تمرين": "Ejercicio",
-          "عدّات": "Repeticiones"
+          "عدّات": "Repeticiones",
+          "نظرة عامة": "Resumen",
+          "اللاعبون": "Jugadores",
+          "المحادثات": "Chats",
+          "إرسال إشعار": "Enviar notificación",
+          "تحديات معلّقة": "Desafíos pendientes",
+          "ابحث عن لاعب بالاسم…": "Buscar un jugador por nombre…",
+          "اسم المستخدم": "Nombre de usuario",
+          "المعرّف": "ID",
+          "الشخصية": "Personaje",
+          "انتصارات / هزائم": "Victorias / Derrotas",
+          "الحالة": "Estado",
+          "نشط": "Activo",
+          "محظور": "Bloqueado",
+          "مسؤول": "Administrador",
+          "نعم": "Sí",
+          "لا": "No",
+          "حفظ التعديلات": "Guardar cambios",
+          "حظر اللاعب": "Bloquear jugador",
+          "إلغاء الحظر": "Desbloquear",
+          "إرسال رابط إعادة تعيين كلمة المرور": "Enviar enlace para restablecer la contraseña",
+          "تعيين مسؤولًا": "Hacer administrador",
+          "إلغاء المسؤولية": "Quitar administrador",
+          "حذف اللاعب": "Eliminar jugador",
+          "عنوان الإشعار": "Título de la notificación",
+          "نص الإشعار": "Texto de la notificación",
+          "إلى من؟": "¿Para quién?",
+          "جميع اللاعبين": "Todos los jugadores",
+          "لاعب محدد": "Un jugador específico",
+          "حسابك محظور": "Tu cuenta está bloqueada",
+          "تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.": "Esta cuenta ha sido bloqueada por la administración del juego y no puedes jugar ni entrenar ahora.",
+          "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب.": "¿Bloquear a este jugador? No podrá jugar ni entrenar.",
+          "إلغاء حظر هذا اللاعب؟": "¿Desbloquear a este jugador?",
+          "حذف هذا اللاعب نهائيًا؟ لا يمكن التراجع.": "¿Eliminar a este jugador permanentemente? No se puede deshacer.",
+          "إلغاء مسؤولية هذا اللاعب؟": "¿Quitar el rol de administrador a este jugador?",
+          "تعيين هذا اللاعب مسؤولًا؟": "¿Hacer administrador a este jugador?",
+          "حذف هذه الرسالة نهائيًا؟": "¿Eliminar este mensaje permanentemente?",
+          "تأكيد": "Confirmar",
+          "إلغاء": "Cancelar",
+          "حذف": "Eliminar",
+          "تحديث": "Actualizar",
+          "رجوع": "Volver",
+          "تعذّر — القاعدة غير منشورة بعد": "No se pudo: la regla aún no está publicada",
+          "أدخل قيمًا صحيحة": "Introduce valores válidos",
+          "تم الحفظ": "Guardado",
+          "تم حظر اللاعب": "Jugador bloqueado",
+          "تم إلغاء الحظر": "Bloqueo retirado",
+          "تم حذف اللاعب": "Jugador eliminado",
+          "لا يوجد بريد إلكتروني مسجل لهذا اللاعب": "No hay correo registrado para este jugador",
+          "تم إرسال رابط إعادة التعيين": "Enlace de restablecimiento enviado",
+          "لا يوجد معرّف لهذا اللاعب": "No hay ID para este jugador",
+          "لا يمكنك إلغاء مسؤولية نفسك": "No puedes quitarte el rol de administrador",
+          "تم إلغاء المسؤولية": "Rol de administrador retirado",
+          "تم تعيين المسؤول": "Administrador asignado",
+          "تم حذف الرسالة": "Mensaje eliminado",
+          "أدخل عنوان الإشعار ونصه": "Introduce el título y el texto de la notificación",
+          "أدخل اسم المستخدم": "Introduce el nombre de usuario",
+          "تم إرسال الإشعار": "Notificación enviada"
         };
         var TX_FR = {
           "الإعدادات": "Paramètres",
@@ -8334,7 +8539,64 @@
           "تعذّر تحميل هذا القسم": "Impossible de charger cette section",
           "لا توجد بيانات بعد": "Aucune donnée pour le moment",
           "تمرين": "Exercice",
-          "عدّات": "Répétitions"
+          "عدّات": "Répétitions",
+          "نظرة عامة": "Aperçu",
+          "اللاعبون": "Joueurs",
+          "المحادثات": "Discussions",
+          "إرسال إشعار": "Envoyer une notification",
+          "تحديات معلّقة": "Défis en attente",
+          "ابحث عن لاعب بالاسم…": "Rechercher un joueur par nom…",
+          "اسم المستخدم": "Nom d'utilisateur",
+          "المعرّف": "Identifiant",
+          "الشخصية": "Personnage",
+          "انتصارات / هزائم": "Victoires / Défaites",
+          "الحالة": "Statut",
+          "نشط": "Actif",
+          "محظور": "Bloqué",
+          "مسؤول": "Administrateur",
+          "نعم": "Oui",
+          "لا": "Non",
+          "حفظ التعديلات": "Enregistrer les modifications",
+          "حظر اللاعب": "Bloquer le joueur",
+          "إلغاء الحظر": "Débloquer",
+          "إرسال رابط إعادة تعيين كلمة المرور": "Envoyer le lien de réinitialisation du mot de passe",
+          "تعيين مسؤولًا": "Nommer administrateur",
+          "إلغاء المسؤولية": "Retirer l'administration",
+          "حذف اللاعب": "Supprimer le joueur",
+          "عنوان الإشعار": "Titre de la notification",
+          "نص الإشعار": "Texte de la notification",
+          "إلى من؟": "Pour qui ?",
+          "جميع اللاعبين": "Tous les joueurs",
+          "لاعب محدد": "Un joueur précis",
+          "حسابك محظور": "Votre compte est bloqué",
+          "تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.": "Ce compte a été bloqué par l'administration du jeu et vous ne pouvez ni jouer ni vous entraîner pour le moment.",
+          "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب.": "Bloquer ce joueur ? Il ne pourra ni jouer ni s'entraîner.",
+          "إلغاء حظر هذا اللاعب؟": "Débloquer ce joueur ?",
+          "حذف هذا اللاعب نهائيًا؟ لا يمكن التراجع.": "Supprimer définitivement ce joueur ? Action irréversible.",
+          "إلغاء مسؤولية هذا اللاعب؟": "Retirer le rôle d'administrateur à ce joueur ?",
+          "تعيين هذا اللاعب مسؤولًا؟": "Nommer ce joueur administrateur ?",
+          "حذف هذه الرسالة نهائيًا؟": "Supprimer définitivement ce message ?",
+          "تأكيد": "Confirmer",
+          "إلغاء": "Annuler",
+          "حذف": "Supprimer",
+          "تحديث": "Actualiser",
+          "رجوع": "Retour",
+          "تعذّر — القاعدة غير منشورة بعد": "Impossible : la règle n'est pas encore publiée",
+          "أدخل قيمًا صحيحة": "Saisissez des valeurs valides",
+          "تم الحفظ": "Enregistré",
+          "تم حظر اللاعب": "Joueur bloqué",
+          "تم إلغاء الحظر": "Blocage retiré",
+          "تم حذف اللاعب": "Joueur supprimé",
+          "لا يوجد بريد إلكتروني مسجل لهذا اللاعب": "Aucun e-mail enregistré pour ce joueur",
+          "تم إرسال رابط إعادة التعيين": "Lien de réinitialisation envoyé",
+          "لا يوجد معرّف لهذا اللاعب": "Aucun identifiant pour ce joueur",
+          "لا يمكنك إلغاء مسؤولية نفسك": "Vous ne pouvez pas retirer votre propre rôle d'administrateur",
+          "تم إلغاء المسؤولية": "Rôle d'administrateur retiré",
+          "تم تعيين المسؤول": "Administrateur nommé",
+          "تم حذف الرسالة": "Message supprimé",
+          "أدخل عنوان الإشعار ونصه": "Saisissez le titre et le texte de la notification",
+          "أدخل اسم المستخدم": "Saisissez le nom d'utilisateur",
+          "تم إرسال الإشعار": "Notification envoyée"
         };
 
         /* ---------- أنماط الجمل المركّبة (فيها أرقام أو أسماء) ---------- */
@@ -11348,6 +11610,7 @@
           fillHomeIdentity();
           fbSyncMe();
           admCheckAdmin();
+          banCheck();
           /* الدخول إلى الرئيسية لا يُحسب يوم تمرين — تُرسم البطاقة فقط كما هي؛
              اليوم يُعلَّم حصرًا من markTrainingDay عند إنهاء جلسة تدريب حقيقية */
           updateDaysUI();
@@ -11382,6 +11645,12 @@
            المسؤولين لا يرون المدخل أبدًا. كل قسم يفشل وحده برسالة صريحة. */
         var admIsAdmin = false;
         var admWatch = null;
+        var admBound = false;
+        var admPlayersData = [];
+        var admEmailsByUid = {};
+        var admAdminUids = {};
+        var admCurPlayer = null;
+        var admConfirmCb = null;
         function admCheckAdmin() {
           var sec = el("setAdminSec");
           if (!sec) return;
@@ -11411,25 +11680,37 @@
           var b = el(boxId);
           if (b) b.innerHTML = '<p class="adm-empty">تعذّر تحميل هذا القسم</p>';
         }
+        function admFail() { showToast("تعذّر — القاعدة غير منشورة بعد"); }
+        function admConfirm(msg, cb) {
+          admConfirmCb = cb;
+          el("admConfirmMsg").textContent = msg;
+          el("admConfirm").hidden = false;
+        }
+        function admSwitchTab(name) {
+          var tabs = { stats: "admTabStats", players: "admTabPlayers", emails: "admTabEmails", live: "admTabLive", chats: "admTabChats", notif: "admTabNotif" };
+          Object.keys(tabs).forEach(function (k) { var sec = el(tabs[k]); if (sec) sec.hidden = (k !== name); });
+          var page = el("adminPage");
+          if (page) page.querySelectorAll("[data-adm-tab]").forEach(function (b) {
+            b.classList.toggle("on", b.getAttribute("data-adm-tab") === name);
+          });
+        }
         function admLoad() {
           if (!fbDb) return;
+          /* المسؤولون (لتمييزهم في قائمة اللاعبين) */
+          fbDb.collection("admins").get().then(function (snap) {
+            admAdminUids = {};
+            snap.forEach(function (d) { admAdminUids[d.id] = true; });
+            admRenderPlayers();
+          }).catch(function () {});
           /* اللاعبون + العدّادات */
           fbDb.collection("players").orderBy("xp", "desc").get().then(function (snap) {
-            var docs = [];
-            snap.forEach(function (d) { docs.push(d.data() || {}); });
+            admPlayersData = [];
+            snap.forEach(function (d) { var v = d.data() || {}; v.__key = d.id; admPlayersData.push(v); });
             var now = Date.now(), online = 0;
-            docs.forEach(function (p) { if (now - admTsMs(p.lastSeen) < 3 * 60 * 1000) online++; });
-            el("admStatPlayers").textContent = String(docs.length);
+            admPlayersData.forEach(function (p) { if (now - admTsMs(p.lastSeen) < 3 * 60 * 1000) online++; });
+            el("admStatPlayers").textContent = String(admPlayersData.length);
             el("admStatOnline").textContent = String(online);
-            var box = el("admPlayers");
-            if (!docs.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
-            box.innerHTML = docs.slice(0, 100).map(function (p) {
-              var nm = p.displayName || p.name || "—";
-              return '<div class="adm-row"><span class="adm-grow"><span class="adm-nm">' + admEsc(nm) + '</span><br>' +
-                '<span class="adm-meta">المستوى ' + admEsc(p.level != null ? p.level : "—") + ' · ' + admEsc(p.xp != null ? p.xp : 0) + ' XP · ELO ' + admEsc(p.elo != null ? p.elo : "—") + '</span><br>' +
-                '<span class="adm-meta">انتصارات ' + admEsc(p.wins || 0) + ' · هزائم ' + admEsc(p.losses || 0) + '</span></span>' +
-                '<span class="adm-meta">آخر ظهور<br>' + admEsc(admFmtTs(p.lastSeen)) + '</span></div>';
-            }).join("");
+            admRenderPlayers();
           }).catch(function () {
             el("admStatPlayers").textContent = "–";
             el("admStatOnline").textContent = "–";
@@ -11438,7 +11719,8 @@
           /* البريد الإلكتروني */
           fbDb.collection("admin_users").get().then(function (snap) {
             var rows = [];
-            snap.forEach(function (d) { rows.push(d.data() || {}); });
+            admEmailsByUid = {};
+            snap.forEach(function (d) { var v = d.data() || {}; v.__uid = d.id; rows.push(v); admEmailsByUid[d.id] = v.email || ""; });
             var box = el("admEmails");
             if (!rows.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
             box.innerHTML = rows.map(function (r) {
@@ -11446,6 +11728,7 @@
                 '<span class="adm-meta">' + admEsc(r.email || "—") + '</span></span>' +
                 '<span class="adm-meta">آخر تحديث<br>' + admEsc(admFmtTs(r.updatedAt)) + '</span></div>';
             }).join("");
+            admRenderPlayers();
           }).catch(function () { admSectionError("admEmails"); });
           /* البث المباشر */
           fbDb.collection("live_streams").where("status", "==", "live").get().then(function (snap) {
@@ -11467,6 +11750,192 @@
             el("admStatLive").textContent = "–";
             admSectionError("admStreams");
           });
+          /* التحديات المعلّقة */
+          fbDb.collection("challenges").where("status", "==", "pending").get().then(function (snap) {
+            el("admStatChal").textContent = String(snap.size);
+          }).catch(function () { el("admStatChal").textContent = "–"; });
+          /* المحادثات */
+          fbDb.collection("chats").get().then(function (snap) {
+            el("admStatChats").textContent = String(snap.size);
+            var rows = [];
+            snap.forEach(function (d) { var v = d.data() || {}; v.__id = d.id; rows.push(v); });
+            var box = el("admChats");
+            if (!rows.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
+            box.innerHTML = rows.map(function (r) {
+              var parts = (r.participants || []).join(" ↔ ");
+              return '<div class="adm-row adm-rowbtn" data-adm-chat="' + admEsc(r.__id) + '"><span class="adm-grow">' +
+                '<span class="adm-nm">' + admEsc(parts || r.__id) + '</span><br>' +
+                '<span class="adm-meta">' + admEsc(r.lastMessage || "—") + '</span></span></div>';
+            }).join("");
+            box.querySelectorAll("[data-adm-chat]").forEach(function (row) {
+              row.addEventListener("click", function () { admOpenChat(row.getAttribute("data-adm-chat")); });
+            });
+          }).catch(function () {
+            el("admStatChats").textContent = "–";
+            admSectionError("admChats");
+          });
+        }
+        function admRenderPlayers() {
+          var box = el("admPlayers");
+          if (!box) return;
+          var q = (el("admSearch") && el("admSearch").value || "").trim().toLowerCase();
+          var docs = admPlayersData.filter(function (p) {
+            if (!q) return true;
+            return String((p.displayName || "") + " " + (p.name || "") + " " + (p.__key || "")).toLowerCase().indexOf(q) >= 0;
+          });
+          if (!docs.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
+          box.innerHTML = docs.slice(0, 100).map(function (p) {
+            var nm = p.displayName || p.name || "—";
+            var tags = "";
+            if (p.banned) tags += ' <span class="adm-badge-banned">محظور</span>';
+            if (p.uid && admAdminUids[p.uid]) tags += ' <span class="adm-badge-admin">مسؤول</span>';
+            return '<div class="adm-row adm-rowbtn" data-adm-player="' + admEsc(p.__key) + '"><span class="adm-grow">' +
+              '<span class="adm-nm">' + admEsc(nm) + '</span>' + tags + '<br>' +
+              '<span class="adm-meta">المستوى ' + admEsc(p.level != null ? p.level : "—") + ' · ' + admEsc(p.xp != null ? p.xp : 0) + ' XP · ELO ' + admEsc(p.elo != null ? p.elo : "—") + '</span><br>' +
+              '<span class="adm-meta">انتصارات ' + admEsc(p.wins || 0) + ' · هزائم ' + admEsc(p.losses || 0) + '</span></span>' +
+              '<span class="adm-meta">آخر ظهور<br>' + admEsc(admFmtTs(p.lastSeen)) + '</span></div>';
+          }).join("");
+          box.querySelectorAll("[data-adm-player]").forEach(function (row) {
+            row.addEventListener("click", function () { admOpenPlayer(row.getAttribute("data-adm-player")); });
+          });
+        }
+        function admOpenPlayer(key) {
+          var p = null;
+          admPlayersData.forEach(function (x) { if (x.__key === key) p = x; });
+          if (!p) return;
+          admCurPlayer = p;
+          var email = (p.uid && admEmailsByUid[p.uid]) || "";
+          var isAdm = !!(p.uid && admAdminUids[p.uid]);
+          var box = el("admPlayerDetail");
+          box.hidden = false;
+          box.innerHTML =
+            '<h4>' + admEsc(p.displayName || p.name || key) + '</h4>' +
+            '<div class="adm-kv"><span>اسم المستخدم</span><b>' + admEsc(key) + '</b></div>' +
+            '<div class="adm-kv"><span>المعرّف</span><b>' + admEsc(p.uid || "—") + '</b></div>' +
+            '<div class="adm-kv"><span>الشخصية</span><b>' + admEsc(p.character || "—") + '</b></div>' +
+            '<div class="adm-kv"><span>المستوى</span><b>' + admEsc(p.level != null ? p.level : "—") + '</b></div>' +
+            '<div class="adm-kv"><span>انتصارات / هزائم</span><b>' + admEsc(p.wins || 0) + ' / ' + admEsc(p.losses || 0) + '</b></div>' +
+            '<div class="adm-kv"><span>البريد الإلكتروني</span><b>' + admEsc(email || "—") + '</b></div>' +
+            '<div class="adm-kv"><span>الحالة</span><b>' + (p.banned ? '<span class="adm-badge-banned">محظور</span>' : 'نشط') + '</b></div>' +
+            '<div class="adm-kv"><span>مسؤول</span><b>' + (isAdm ? '<span class="adm-badge-admin">نعم</span>' : 'لا') + '</b></div>' +
+            '<div class="adm-edit-row">' +
+              '<label>XP<input type="number" id="admEditXp" value="' + admEsc(p.xp != null ? p.xp : 0) + '" /></label>' +
+              '<label>ELO<input type="number" id="admEditElo" value="' + admEsc(p.elo != null ? p.elo : 1200) + '" /></label>' +
+            '</div>' +
+            '<div class="adm-actions">' +
+              '<button type="button" class="adm-act primary" id="admSavePlayer">حفظ التعديلات</button>' +
+              '<button type="button" class="adm-act danger" id="admBanBtn">' + (p.banned ? 'إلغاء الحظر' : 'حظر اللاعب') + '</button>' +
+              '<button type="button" class="adm-act" id="admResetPwBtn">إرسال رابط إعادة تعيين كلمة المرور</button>' +
+              '<button type="button" class="adm-act" id="admAdminBtn">' + (isAdm ? 'إلغاء المسؤولية' : 'تعيين مسؤولًا') + '</button>' +
+              '<button type="button" class="adm-act danger" id="admDeletePlayer">حذف اللاعب</button>' +
+            '</div>';
+          el("admSavePlayer").addEventListener("click", admSavePlayer);
+          el("admBanBtn").addEventListener("click", admBanToggle);
+          el("admResetPwBtn").addEventListener("click", admResetPw);
+          el("admAdminBtn").addEventListener("click", admAdminToggle);
+          el("admDeletePlayer").addEventListener("click", admDeletePlayer);
+          try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+        function admPlayerRef() {
+          if (!fbDb || !admCurPlayer) return null;
+          return fbDb.collection("players").doc(admCurPlayer.__key);
+        }
+        function admSavePlayer() {
+          var ref = admPlayerRef(); if (!ref) return;
+          var xp = parseInt(el("admEditXp").value, 10);
+          var elo = parseInt(el("admEditElo").value, 10);
+          if (!(xp >= 0) || !(elo >= 0)) { showToast("أدخل قيمًا صحيحة"); return; }
+          ref.set({ xp: xp, elo: elo, level: levelFromXp(xp), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+            .then(function () { showToast("تم الحفظ"); admLoad(); })
+            .catch(function () { admFail(); });
+        }
+        function admBanToggle() {
+          var ref = admPlayerRef(); if (!ref || !admCurPlayer) return;
+          var ban = !admCurPlayer.banned;
+          admConfirm(ban ? "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب." : "إلغاء حظر هذا اللاعب؟", function () {
+            ref.set({ banned: ban, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+              .then(function () { showToast(ban ? "تم حظر اللاعب" : "تم إلغاء الحظر"); admLoad(); })
+              .catch(function () { admFail(); });
+          });
+        }
+        function admDeletePlayer() {
+          var ref = admPlayerRef(); if (!ref || !admCurPlayer) return;
+          admConfirm("حذف هذا اللاعب نهائيًا؟ لا يمكن التراجع.", function () {
+            ref.delete()
+              .then(function () { showToast("تم حذف اللاعب"); el("admPlayerDetail").hidden = true; admLoad(); })
+              .catch(function () { admFail(); });
+          });
+        }
+        function admResetPw() {
+          if (!admCurPlayer) return;
+          var email = (admCurPlayer.uid && admEmailsByUid[admCurPlayer.uid]) || "";
+          if (!email) { showToast("لا يوجد بريد إلكتروني مسجل لهذا اللاعب"); return; }
+          if (!fbAuth || !fbAuth.sendPasswordResetEmail) { admFail(); return; }
+          fbAuth.sendPasswordResetEmail(email)
+            .then(function () { showToast("تم إرسال رابط إعادة التعيين"); })
+            .catch(function () { admFail(); });
+        }
+        function admAdminToggle() {
+          if (!fbDb || !admCurPlayer) return;
+          var uid = admCurPlayer.uid;
+          if (!uid) { showToast("لا يوجد معرّف لهذا اللاعب"); return; }
+          var isAdm = !!admAdminUids[uid];
+          if (isAdm && fbAuth && fbAuth.currentUser && fbAuth.currentUser.uid === uid) {
+            showToast("لا يمكنك إلغاء مسؤولية نفسك"); return;
+          }
+          admConfirm(isAdm ? "إلغاء مسؤولية هذا اللاعب؟" : "تعيين هذا اللاعب مسؤولًا؟", function () {
+            var ref = fbDb.collection("admins").doc(uid);
+            var op = isAdm ? ref.delete() : ref.set({ name: admCurPlayer.__key });
+            op.then(function () { showToast(isAdm ? "تم إلغاء المسؤولية" : "تم تعيين المسؤول"); admLoad(); })
+              .catch(function () { admFail(); });
+          });
+        }
+        function admOpenChat(id) {
+          if (!fbDb || !id) return;
+          var box = el("admChatDetail");
+          box.hidden = false;
+          box.innerHTML = '<p class="adm-empty">جارٍ التحميل…</p>';
+          fbDb.collection("chats").doc(id).collection("messages").orderBy("at", "asc").limitToLast(50).get().then(function (snap) {
+            var rows = [];
+            snap.forEach(function (d) { var v = d.data() || {}; v.__id = d.id; rows.push(v); });
+            if (!rows.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
+            box.innerHTML = rows.map(function (m) {
+              return '<div class="adm-msg"><span class="adm-nm">' + admEsc(m.sender || "—") + '</span> ' +
+                '<span class="adm-meta">' + admEsc(admFmtTs(m.at)) + '</span>' +
+                '<button type="button" class="adm-del-msg" data-adm-delmsg="' + admEsc(m.__id) + '">حذف</button><br>' +
+                admEsc(m.text || "") + '</div>';
+            }).join("");
+            box.querySelectorAll("[data-adm-delmsg]").forEach(function (btn) {
+              btn.addEventListener("click", function () { admDeleteMsg(id, btn.getAttribute("data-adm-delmsg")); });
+            });
+            try { box.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+          }).catch(function () { admSectionError("admChatDetail"); });
+        }
+        function admDeleteMsg(chatId, msgId) {
+          if (!fbDb || !chatId || !msgId) return;
+          admConfirm("حذف هذه الرسالة نهائيًا؟", function () {
+            fbDb.collection("chats").doc(chatId).collection("messages").doc(msgId).delete()
+              .then(function () { showToast("تم حذف الرسالة"); admOpenChat(chatId); })
+              .catch(function () { admFail(); });
+          });
+        }
+        function admSendNotif() {
+          if (!fbDb) return;
+          var title = (el("admNotifTitle").value || "").trim();
+          var body = (el("admNotifBody").value || "").trim();
+          var target = el("admNotifTarget").value;
+          var key = (el("admNotifKey").value || "").trim().toLowerCase();
+          if (!title || !body) { showToast("أدخل عنوان الإشعار ونصه"); return; }
+          if (target === "one" && !key) { showToast("أدخل اسم المستخدم"); return; }
+          fbDb.collection("admin_notifications").add({
+            title: title, body: body,
+            target: target === "one" ? key : "all",
+            by: fbMyKey() || "",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          }).then(function () {
+            showToast("تم إرسال الإشعار");
+            el("admNotifTitle").value = ""; el("admNotifBody").value = ""; el("admNotifKey").value = "";
+          }).catch(function () { admFail(); });
         }
         function admStopWatch() {
           var w = admWatch; admWatch = null;
@@ -11523,11 +11992,58 @@
             }
           });
         }
+        function admBind() {
+          if (admBound) return;
+          admBound = true;
+          el("admBackBtn").addEventListener("click", admClose);
+          el("admRefreshBtn").addEventListener("click", admLoad);
+          el("adminPage").querySelectorAll("[data-adm-tab]").forEach(function (b) {
+            b.addEventListener("click", function () { admSwitchTab(b.getAttribute("data-adm-tab")); });
+          });
+          el("admSearch").addEventListener("input", admRenderPlayers);
+          el("admNotifTarget").addEventListener("change", function () {
+            var one = el("admNotifTarget").value === "one";
+            el("admNotifKey").hidden = !one;
+            el("admNotifKeyLab").hidden = !one;
+          });
+          el("admNotifSend").addEventListener("click", admSendNotif);
+          el("admConfirmYes").addEventListener("click", function () {
+            el("admConfirm").hidden = true;
+            var cb = admConfirmCb; admConfirmCb = null;
+            if (cb) cb();
+          });
+          el("admConfirmNo").addEventListener("click", function () {
+            el("admConfirm").hidden = true;
+            admConfirmCb = null;
+          });
+          el("banLogoutBtn").addEventListener("click", function () {
+            try { if (fbAuth && fbAuth.signOut) fbAuth.signOut().catch(function () {}); } catch (e) {}
+            try { location.reload(); } catch (e) {}
+          });
+        }
         function admOpen() {
           if (!admIsAdmin) return;
+          admBind();
           closeSheet("settingsSheet");
-          openSheet("adminSheet");
+          el("adminPage").hidden = false;
+          admSwitchTab("stats");
           admLoad();
+        }
+        function admClose() {
+          admStopWatch();
+          el("adminPage").hidden = true;
+        }
+        /* فحص الحظر عند الدخول: اللاعب المحظور يرى إشعارًا يغطي الشاشة */
+        function banCheck() {
+          if (typeof isGuest !== "undefined" && isGuest) return;
+          if (!fbDb || !fbAuth || !fbAuth.currentUser) return;
+          var key = fbMyKey();
+          if (!key) return;
+          fbDb.collection("players").doc(key).get().then(function (snap) {
+            var d = (snap && snap.data()) || {};
+            var n = el("banNotice");
+            if (n) n.hidden = !(snap && snap.exists && d.banned === true);
+          }).catch(function () {});
         }
 
         function openSheet(id) {
@@ -11536,7 +12052,6 @@
         function closeSheet(id) {
           el(id).hidden = true;
           if (id === "meSheet") meSheetClosed();
-          if (id === "adminSheet") admStopWatch();
           if (id === "sectionsSheet") { closeGymPage(); closeChallengesPage(); closeCupPage(); closePuPage(); closeWalkPage(); }
         }
         document.querySelectorAll("[data-close-sheet]").forEach(function (b) {
