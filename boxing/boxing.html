@@ -1327,6 +1327,22 @@
         color: #cdc6ec;
         line-height: 1.7;
       }
+      /* ---------- لوحة تحكم المسؤول ---------- */
+      .adm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 4px; }
+      .adm-stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 6px; text-align: center; }
+      .adm-stat b { display: block; font-size: 20px; line-height: 1.2; }
+      .adm-stat span { font-size: 11px; opacity: .75; }
+      .adm-sec { margin-top: 16px; }
+      .adm-row { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 13px; }
+      .adm-row .adm-nm { font-weight: 700; }
+      .adm-row .adm-meta { opacity: .75; font-size: 12px; }
+      .adm-row .adm-grow { flex: 1; min-width: 0; }
+      .adm-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff3b5c; flex: none; }
+      .adm-empty { opacity: .7; font-size: 13px; padding: 8px 2px; }
+      .adm-video-wrap { margin-top: 10px; }
+      .adm-video-wrap video { width: 100%; max-height: 320px; background: #000; border-radius: 12px; }
+      .adm-watch-btn { flex: none; }
+
       /* صف تنقّل داخل الإعدادات (يفتح ورقة «تعديل الملف الشخصي») */
       .set-navrow {
         display: flex;
@@ -4819,6 +4835,14 @@
               <span class="set-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></span>
             </button>
 
+            <div id="setAdminSec" hidden>
+              <p class="set-sec">المسؤول</p>
+              <button type="button" class="set-navrow" id="setAdminBtn">
+                <span class="set-row-tx"><span class="set-row-nm">لوحة تحكم المسؤول</span><span class="set-row-sb">نظرة عامة على اللاعبين والبث المباشر</span></span>
+                <span class="set-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></span>
+              </button>
+            </div>
+
             <p class="set-sec">عن اللعبة</p>
             <div class="set-about">
               <div class="set-about-head">
@@ -4829,6 +4853,39 @@
             </div>
 
             <button type="button" class="hm-sheet-close" data-close-sheet="settingsSheet">إغلاق</button>
+          </div>
+        </div>
+
+        <!-- لوحة تحكم المسؤول: تظهر فقط لمن لديه مستند في admins -->
+        <div class="hm-sheet-wrap" id="adminSheet" hidden>
+          <div class="hm-sheet" role="dialog" aria-label="لوحة تحكم المسؤول">
+            <button type="button" class="hm-sheet-x" data-close-sheet="adminSheet" aria-label="إغلاق">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+            </button>
+            <h3>لوحة تحكم المسؤول</h3>
+            <p class="sheet-sub">نظرة عامة على اللاعبين والبث المباشر</p>
+
+            <div class="adm-stats">
+              <div class="adm-stat"><b id="admStatPlayers">–</b><span>إجمالي اللاعبين</span></div>
+              <div class="adm-stat"><b id="admStatOnline">–</b><span>متصلون الآن</span></div>
+              <div class="adm-stat"><b id="admStatLive">–</b><span>بث مباشر الآن</span></div>
+            </div>
+
+            <p class="set-sec adm-sec">البث المباشر</p>
+            <div id="admStreams"><p class="adm-empty">جارٍ التحميل…</p></div>
+            <div class="adm-video-wrap" id="admVideoWrap" hidden>
+              <video id="admVideo" autoplay playsinline></video>
+              <p class="adm-empty" id="admWatchNote"></p>
+              <button type="button" class="hm-sheet-close" id="admStopWatchBtn">إيقاف المشاهدة</button>
+            </div>
+
+            <p class="set-sec adm-sec">اللاعبون</p>
+            <div id="admPlayers"><p class="adm-empty">جارٍ التحميل…</p></div>
+
+            <p class="set-sec adm-sec">البريد الإلكتروني للاعبين</p>
+            <div id="admEmails"><p class="adm-empty">جارٍ التحميل…</p></div>
+
+            <button type="button" class="hm-sheet-close" data-close-sheet="adminSheet">إغلاق</button>
           </div>
         </div>
 
@@ -7053,7 +7110,30 @@
           "تمرين السكوات — اضغط لفتح التمرين بالكاميرا": "Squat exercise — tap to open the camera exercise",
           "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Leg strength and balance — full down and full up, correct reps by camera — tap to start",
           "منصة أبطال الأسبوع": "Weekly champions podium",
-          "رفضت التحدي": "You declined the challenge"
+          "رفضت التحدي": "You declined the challenge",
+          "المسؤول": "Admin",
+          "لوحة تحكم المسؤول": "Admin dashboard",
+          "نظرة عامة على اللاعبين والبث المباشر": "Overview of players and live streams",
+          "إجمالي اللاعبين": "Total players",
+          "متصلون الآن": "Online now",
+          "بث مباشر الآن": "Live now",
+          "اللاعبون": "Players",
+          "آخر ظهور": "Last seen",
+          "انتصارات": "Wins",
+          "هزائم": "Losses",
+          "البريد الإلكتروني للاعبين": "Player emails",
+          "آخر تحديث": "Last updated",
+          "البث المباشر": "Live streams",
+          "مشاهدة": "Watch",
+          "إيقاف المشاهدة": "Stop watching",
+          "جارٍ الاتصال بالبث…": "Connecting to the stream…",
+          "تعذّر الاتصال بالبث": "Could not connect to the stream",
+          "لا يوجد بث مباشر الآن": "No live streams right now",
+          "جارٍ التحميل…": "Loading…",
+          "تعذّر تحميل هذا القسم": "Could not load this section",
+          "لا توجد بيانات بعد": "No data yet",
+          "تمرين": "Exercise",
+          "عدّات": "Reps"
         };
 
         var TX_ES = {
@@ -7631,7 +7711,30 @@
           "تمرين السكوات — اضغط لفتح التمرين بالكاميرا": "Ejercicio de sentadillas — toca para abrir el ejercicio con cámara",
           "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Fuerza de piernas y equilibrio — bajada completa y subida completa, repeticiones correctas con cámara — toca para empezar",
           "منصة أبطال الأسبوع": "Podio de campeones de la semana",
-          "رفضت التحدي": "Rechazaste el desafío"
+          "رفضت التحدي": "Rechazaste el desafío",
+          "المسؤول": "Administrador",
+          "لوحة تحكم المسؤول": "Panel de administrador",
+          "نظرة عامة على اللاعبين والبث المباشر": "Resumen de jugadores y transmisiones en vivo",
+          "إجمالي اللاعبين": "Jugadores totales",
+          "متصلون الآن": "En línea ahora",
+          "بث مباشر الآن": "En vivo ahora",
+          "اللاعبون": "Jugadores",
+          "آخر ظهور": "Última vez",
+          "انتصارات": "Victorias",
+          "هزائم": "Derrotas",
+          "البريد الإلكتروني للاعبين": "Correos de los jugadores",
+          "آخر تحديث": "Última actualización",
+          "البث المباشر": "Transmisiones en vivo",
+          "مشاهدة": "Ver",
+          "إيقاف المشاهدة": "Dejar de ver",
+          "جارٍ الاتصال بالبث…": "Conectando con la transmisión…",
+          "تعذّر الاتصال بالبث": "No se pudo conectar con la transmisión",
+          "لا يوجد بث مباشر الآن": "No hay transmisiones en vivo ahora",
+          "جارٍ التحميل…": "Cargando…",
+          "تعذّر تحميل هذا القسم": "No se pudo cargar esta sección",
+          "لا توجد بيانات بعد": "Aún no hay datos",
+          "تمرين": "Ejercicio",
+          "عدّات": "Repeticiones"
         };
         var TX_FR = {
           "الإعدادات": "Paramètres",
@@ -8208,7 +8311,30 @@
           "تمرين السكوات — اضغط لفتح التمرين بالكاميرا": "Exercice de squat — touche pour ouvrir l'exercice caméra",
           "قوّة الساقين والتوازن — نزول كامل وطلوع كامل، عدّات صحيحة بالكاميرا — اضغط للبدء": "Force des jambes et équilibre — descente complète et remontée complète, répétitions correctes par caméra — touche pour commencer",
           "منصة أبطال الأسبوع": "Podium des champions de la semaine",
-          "رفضت التحدي": "Vous avez refusé le défi"
+          "رفضت التحدي": "Vous avez refusé le défi",
+          "المسؤول": "Administrateur",
+          "لوحة تحكم المسؤول": "Panneau d'administration",
+          "نظرة عامة على اللاعبين والبث المباشر": "Aperçu des joueurs et des diffusions en direct",
+          "إجمالي اللاعبين": "Joueurs au total",
+          "متصلون الآن": "En ligne maintenant",
+          "بث مباشر الآن": "En direct maintenant",
+          "اللاعبون": "Joueurs",
+          "آخر ظهور": "Dernière connexion",
+          "انتصارات": "Victoires",
+          "هزائم": "Défaites",
+          "البريد الإلكتروني للاعبين": "E-mails des joueurs",
+          "آخر تحديث": "Dernière mise à jour",
+          "البث المباشر": "Diffusions en direct",
+          "مشاهدة": "Regarder",
+          "إيقاف المشاهدة": "Arrêter de regarder",
+          "جارٍ الاتصال بالبث…": "Connexion à la diffusion…",
+          "تعذّر الاتصال بالبث": "Impossible de se connecter à la diffusion",
+          "لا يوجد بث مباشر الآن": "Aucune diffusion en direct pour le moment",
+          "جارٍ التحميل…": "Chargement…",
+          "تعذّر تحميل هذا القسم": "Impossible de charger cette section",
+          "لا توجد بيانات بعد": "Aucune donnée pour le moment",
+          "تمرين": "Exercice",
+          "عدّات": "Répétitions"
         };
 
         /* ---------- أنماط الجمل المركّبة (فيها أرقام أو أسماء) ---------- */
@@ -11221,6 +11347,7 @@
           camMode = "home";
           fillHomeIdentity();
           fbSyncMe();
+          admCheckAdmin();
           /* الدخول إلى الرئيسية لا يُحسب يوم تمرين — تُرسم البطاقة فقط كما هي؛
              اليوم يُعلَّم حصرًا من markTrainingDay عند إنهاء جلسة تدريب حقيقية */
           updateDaysUI();
@@ -11249,12 +11376,167 @@
         }
 
         /* ---------- ربط أزرار الشاشة الرئيسية ---------- */
+        
+        /* ---------- لوحة تحكم المسؤول ----------
+           البوابة: مستند admins/<uid> للمستخدم المسجّل فقط. الضيوف وغير
+           المسؤولين لا يرون المدخل أبدًا. كل قسم يفشل وحده برسالة صريحة. */
+        var admIsAdmin = false;
+        var admWatch = null;
+        function admCheckAdmin() {
+          var sec = el("setAdminSec");
+          if (!sec) return;
+          if (typeof isGuest !== "undefined" && isGuest) { sec.hidden = true; return; }
+          if (!fbDb || !fbAuth || !fbAuth.currentUser) { sec.hidden = true; return; }
+          var uid = fbAuth.currentUser.uid;
+          fbDb.collection("admins").doc(uid).get().then(function (snap) {
+            admIsAdmin = !!(snap && snap.exists);
+            sec.hidden = !admIsAdmin;
+          }).catch(function () { admIsAdmin = false; sec.hidden = true; });
+        }
+        function admTsMs(v) {
+          if (!v) return 0;
+          if (typeof v.toMillis === "function") { try { return v.toMillis(); } catch (e) { return 0; } }
+          if (typeof v === "number") return v;
+          return 0;
+        }
+        function admFmtTs(v) {
+          var ms = admTsMs(v);
+          if (!ms) return "—";
+          try { return new Date(ms).toLocaleString(); } catch (e) { return "—"; }
+        }
+        function admEsc(t) {
+          return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function admSectionError(boxId) {
+          var b = el(boxId);
+          if (b) b.innerHTML = '<p class="adm-empty">تعذّر تحميل هذا القسم</p>';
+        }
+        function admLoad() {
+          if (!fbDb) return;
+          /* اللاعبون + العدّادات */
+          fbDb.collection("players").orderBy("xp", "desc").get().then(function (snap) {
+            var docs = [];
+            snap.forEach(function (d) { docs.push(d.data() || {}); });
+            var now = Date.now(), online = 0;
+            docs.forEach(function (p) { if (now - admTsMs(p.lastSeen) < 3 * 60 * 1000) online++; });
+            el("admStatPlayers").textContent = String(docs.length);
+            el("admStatOnline").textContent = String(online);
+            var box = el("admPlayers");
+            if (!docs.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
+            box.innerHTML = docs.slice(0, 100).map(function (p) {
+              var nm = p.displayName || p.name || "—";
+              return '<div class="adm-row"><span class="adm-grow"><span class="adm-nm">' + admEsc(nm) + '</span><br>' +
+                '<span class="adm-meta">المستوى ' + admEsc(p.level != null ? p.level : "—") + ' · ' + admEsc(p.xp != null ? p.xp : 0) + ' XP · ELO ' + admEsc(p.elo != null ? p.elo : "—") + '</span><br>' +
+                '<span class="adm-meta">انتصارات ' + admEsc(p.wins || 0) + ' · هزائم ' + admEsc(p.losses || 0) + '</span></span>' +
+                '<span class="adm-meta">آخر ظهور<br>' + admEsc(admFmtTs(p.lastSeen)) + '</span></div>';
+            }).join("");
+          }).catch(function () {
+            el("admStatPlayers").textContent = "–";
+            el("admStatOnline").textContent = "–";
+            admSectionError("admPlayers");
+          });
+          /* البريد الإلكتروني */
+          fbDb.collection("admin_users").get().then(function (snap) {
+            var rows = [];
+            snap.forEach(function (d) { rows.push(d.data() || {}); });
+            var box = el("admEmails");
+            if (!rows.length) { box.innerHTML = '<p class="adm-empty">لا توجد بيانات بعد</p>'; return; }
+            box.innerHTML = rows.map(function (r) {
+              return '<div class="adm-row"><span class="adm-grow"><span class="adm-nm">' + admEsc(r.name || "—") + '</span><br>' +
+                '<span class="adm-meta">' + admEsc(r.email || "—") + '</span></span>' +
+                '<span class="adm-meta">آخر تحديث<br>' + admEsc(admFmtTs(r.updatedAt)) + '</span></div>';
+            }).join("");
+          }).catch(function () { admSectionError("admEmails"); });
+          /* البث المباشر */
+          fbDb.collection("live_streams").where("status", "==", "live").get().then(function (snap) {
+            var rows = [];
+            snap.forEach(function (d) { var v = d.data() || {}; v.__key = d.id; rows.push(v); });
+            el("admStatLive").textContent = String(rows.length);
+            var box = el("admStreams");
+            if (!rows.length) { box.innerHTML = '<p class="adm-empty">لا يوجد بث مباشر الآن</p>'; return; }
+            box.innerHTML = rows.map(function (r) {
+              return '<div class="adm-row"><span class="adm-live-dot" aria-hidden="true"></span>' +
+                '<span class="adm-grow"><span class="adm-nm">' + admEsc(r.displayName || r.name || r.__key) + '</span><br>' +
+                '<span class="adm-meta">تمرين: ' + admEsc(r.exercise || "—") + ' · عدّات: ' + admEsc(r.reps || 0) + '</span></span>' +
+                '<button type="button" class="adm-watch-btn" data-adm-watch="' + admEsc(r.__key) + '">مشاهدة</button></div>';
+            }).join("");
+            box.querySelectorAll("[data-adm-watch]").forEach(function (btn) {
+              btn.addEventListener("click", function () { admStartWatch(btn.getAttribute("data-adm-watch")); });
+            });
+          }).catch(function () {
+            el("admStatLive").textContent = "–";
+            admSectionError("admStreams");
+          });
+        }
+        function admStopWatch() {
+          var w = admWatch; admWatch = null;
+          var wrap = el("admVideoWrap"); if (wrap) wrap.hidden = true;
+          var vid = el("admVideo"); if (vid) { try { vid.srcObject = null; } catch (e) {} }
+          if (!w) return;
+          w.closed = true;
+          if (w.unsubDoc) { try { w.unsubDoc(); } catch (e) {} }
+          if (w.unsubOff) { try { w.unsubOff(); } catch (e) {} }
+          if (w.pc) { try { w.pc.close(); } catch (e) {} }
+          if (fbDb && w.key) {
+            try { fbDb.collection("live_streams").doc(w.key).set({ answer: null }, { merge: true }).catch(function () {}); } catch (e) {}
+          }
+        }
+        function admStartWatch(key) {
+          if (!fbDb || !key || typeof RTCPeerConnection === "undefined") return;
+          admStopWatch();
+          var wrap = el("admVideoWrap"), note = el("admWatchNote"), vid = el("admVideo");
+          wrap.hidden = false;
+          note.textContent = "جارٍ الاتصال بالبث…";
+          var ref = fbDb.collection("live_streams").doc(key);
+          var w = { key: key, ref: ref, pc: null, closed: false, answered: false, unsubDoc: null, unsubOff: null };
+          admWatch = w;
+          var pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+          w.pc = pc;
+          pc.ontrack = function (ev) {
+            if (w.closed) return;
+            try { vid.srcObject = ev.streams[0]; } catch (e) {}
+            note.textContent = "";
+          };
+          pc.onicecandidate = function (ev) {
+            if (ev.candidate && !w.closed) ref.collection("answerCandidates").add(ev.candidate.toJSON()).catch(function () {});
+          };
+          w.unsubOff = ref.collection("offerCandidates").onSnapshot(function (snap) {
+            if (w.closed) return;
+            snap.docChanges().forEach(function (ch) {
+              if (ch.type === "added") { try { pc.addIceCandidate(new RTCIceCandidate(ch.doc.data())); } catch (e) {} }
+            });
+          });
+          w.unsubDoc = ref.onSnapshot(function (snap) {
+            if (w.closed) return;
+            var d = (snap && snap.data()) || {};
+            if (!snap.exists || d.status === "ended") { note.textContent = "تعذّر الاتصال بالبث"; admStopWatch(); return; }
+            if (d.offer && d.offer.sdp && !w.answered) {
+              w.answered = true;
+              pc.setRemoteDescription(new RTCSessionDescription(d.offer)).then(function () {
+                return pc.createAnswer();
+              }).then(function (ans) {
+                return pc.setLocalDescription(ans).then(function () { return ans; });
+              }).then(function (ans) {
+                if (w.closed) return;
+                return ref.set({ answer: { type: ans.type, sdp: ans.sdp } }, { merge: true });
+              }).catch(function () { if (!w.closed) note.textContent = "تعذّر الاتصال بالبث"; });
+            }
+          });
+        }
+        function admOpen() {
+          if (!admIsAdmin) return;
+          closeSheet("settingsSheet");
+          openSheet("adminSheet");
+          admLoad();
+        }
+
         function openSheet(id) {
           el(id).hidden = false;
         }
         function closeSheet(id) {
           el(id).hidden = true;
           if (id === "meSheet") meSheetClosed();
+          if (id === "adminSheet") admStopWatch();
           if (id === "sectionsSheet") { closeGymPage(); closeChallengesPage(); closeCupPage(); closePuPage(); closeWalkPage(); }
         }
         document.querySelectorAll("[data-close-sheet]").forEach(function (b) {
@@ -18634,8 +18916,11 @@
           closeSheet("meSheet");
           el("hmNavCup").click();
         });
+        el("setAdminBtn").addEventListener("click", function () { admOpen(); });
+        el("admStopWatchBtn").addEventListener("click", function () { admStopWatch(); });
         el("meBtnSettings").addEventListener("click", function () {
           openSheet("settingsSheet");
+          admCheckAdmin();
           if (window.HALBA) HALBA.refreshSettingsUI();
         });
         el("meLogout").addEventListener("click", logout);
