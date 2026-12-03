@@ -1372,8 +1372,6 @@
       .adm-msg { padding: 8px 2px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 13px; }
       .adm-msg .adm-meta { opacity: .75; font-size: 12px; }
       .adm-del-msg { margin-inline-start: 8px; border: 1px solid rgba(255,90,80,.55); background: rgba(64,20,20,.55); color: #ffb3ab; border-radius: 999px; padding: 3px 10px; font-family: inherit; font-weight: 800; cursor: pointer; }
-      .adm-form label { display: block; font-size: 13px; font-weight: 800; margin-top: 12px; }
-      .adm-form input, .adm-form textarea, .adm-form select { width: 100%; box-sizing: border-box; margin-top: 5px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #3d3191; background: rgba(13,10,36,.6); color: #fff; font-family: inherit; font-size: 15px; }
       .adm-confirm { position: fixed; inset: 0; z-index: 80; background: rgba(4,4,14,.7); display: flex; align-items: center; justify-content: center; padding: 20px; }
       .adm-confirm[hidden] { display: none; }
       .adm-confirm-box { background: #1b1742; border: 1.5px solid #3d3191; border-radius: 16px; padding: 18px; max-width: 420px; width: 100%; }
@@ -1637,6 +1635,7 @@
       }
       .av-btn.danger-solid { background: #8c2323; color: #fff; }
       .prof-delete { width: 100%; margin-top: 12px; }
+      .prof-share { width: 100%; margin-top: 12px; }
 
       /* ---------- بطاقة التحدي 1 ضد 1 Online (في الفوق قاع) ---------- */
       .vs-card {
@@ -4753,6 +4752,7 @@
               <button type="button" class="av-btn ghost" id="profLogout">تسجيل الخروج</button>
               <button type="button" class="av-btn primary" id="profEdit">تغيير الشخصية</button>
             </div>
+            <button type="button" class="av-btn primary prof-share" id="profShare">مشاركة حسابي</button>
             <button type="button" class="av-btn danger prof-delete" id="profDelete">حذف الحساب</button>
             <button type="button" class="hm-sheet-close" data-close-sheet="profSheet">إغلاق</button>
           </div>
@@ -4909,7 +4909,6 @@
             <button type="button" class="adm-tab" data-adm-tab="emails">البريد الإلكتروني</button>
             <button type="button" class="adm-tab" data-adm-tab="live">البث المباشر</button>
             <button type="button" class="adm-tab" data-adm-tab="chats">المحادثات</button>
-            <button type="button" class="adm-tab" data-adm-tab="notif">إرسال إشعار</button>
           </div>
           <div class="adm-page-body">
             <section id="admTabStats">
@@ -4940,24 +4939,6 @@
             <section id="admTabChats" hidden>
               <div id="admChats"><p class="adm-empty">جارٍ التحميل…</p></div>
               <div class="adm-detail" id="admChatDetail" hidden></div>
-            </section>
-            <section id="admTabNotif" hidden>
-              <div class="adm-form">
-                <label for="admNotifTitle">عنوان الإشعار</label>
-                <input type="text" id="admNotifTitle" maxlength="80" />
-                <label for="admNotifBody">نص الإشعار</label>
-                <textarea id="admNotifBody" rows="3" maxlength="300"></textarea>
-                <label for="admNotifTarget">إلى من؟</label>
-                <select id="admNotifTarget">
-                  <option value="all">جميع اللاعبين</option>
-                  <option value="one">لاعب محدد</option>
-                </select>
-                <label for="admNotifKey" id="admNotifKeyLab" hidden>اسم المستخدم</label>
-                <input type="text" id="admNotifKey" hidden />
-                <div class="adm-actions">
-                  <button type="button" class="adm-act primary" id="admNotifSend">إرسال الإشعار</button>
-                </div>
-              </div>
             </section>
           </div>
           <div class="adm-confirm" id="admConfirm" hidden>
@@ -7228,7 +7209,6 @@
           "نظرة عامة": "Overview",
           "اللاعبون": "Players",
           "المحادثات": "Chats",
-          "إرسال إشعار": "Send notification",
           "تحديات معلّقة": "Pending challenges",
           "ابحث عن لاعب بالاسم…": "Search a player by name…",
           "اسم المستخدم": "Username",
@@ -7248,11 +7228,6 @@
           "تعيين مسؤولًا": "Make admin",
           "إلغاء المسؤولية": "Remove admin",
           "حذف اللاعب": "Delete player",
-          "عنوان الإشعار": "Notification title",
-          "نص الإشعار": "Notification text",
-          "إلى من؟": "To whom?",
-          "جميع اللاعبين": "All players",
-          "لاعب محدد": "A specific player",
           "حسابك محظور": "Your account is banned",
           "تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.": "This account has been banned by the game administration, and you cannot play or train right now.",
           "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب.": "Ban this player? They will not be able to play or train.",
@@ -7279,9 +7254,11 @@
           "تم إلغاء المسؤولية": "Admin role removed",
           "تم تعيين المسؤول": "Admin granted",
           "تم حذف الرسالة": "Message deleted",
-          "أدخل عنوان الإشعار ونصه": "Enter the notification title and text",
-          "أدخل اسم المستخدم": "Enter the username",
-          "تم إرسال الإشعار": "Notification sent"
+          "مشاركة حسابي": "Share my account",
+          "تم نسخ الرابط": "Link copied",
+          "تعذّرت المشاركة": "Sharing failed",
+          "سجّل حسابًا أولًا لمشاركة حسابك": "Register first to share your account",
+          "تعذّر التحقق من اللاعب الآن": "Could not check the player right now"
         };
 
         var TX_ES = {
@@ -7886,7 +7863,6 @@
           "نظرة عامة": "Resumen",
           "اللاعبون": "Jugadores",
           "المحادثات": "Chats",
-          "إرسال إشعار": "Enviar notificación",
           "تحديات معلّقة": "Desafíos pendientes",
           "ابحث عن لاعب بالاسم…": "Buscar un jugador por nombre…",
           "اسم المستخدم": "Nombre de usuario",
@@ -7906,11 +7882,6 @@
           "تعيين مسؤولًا": "Hacer administrador",
           "إلغاء المسؤولية": "Quitar administrador",
           "حذف اللاعب": "Eliminar jugador",
-          "عنوان الإشعار": "Título de la notificación",
-          "نص الإشعار": "Texto de la notificación",
-          "إلى من؟": "¿Para quién?",
-          "جميع اللاعبين": "Todos los jugadores",
-          "لاعب محدد": "Un jugador específico",
           "حسابك محظور": "Tu cuenta está bloqueada",
           "تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.": "Esta cuenta ha sido bloqueada por la administración del juego y no puedes jugar ni entrenar ahora.",
           "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب.": "¿Bloquear a este jugador? No podrá jugar ni entrenar.",
@@ -7937,9 +7908,11 @@
           "تم إلغاء المسؤولية": "Rol de administrador retirado",
           "تم تعيين المسؤول": "Administrador asignado",
           "تم حذف الرسالة": "Mensaje eliminado",
-          "أدخل عنوان الإشعار ونصه": "Introduce el título y el texto de la notificación",
-          "أدخل اسم المستخدم": "Introduce el nombre de usuario",
-          "تم إرسال الإشعار": "Notificación enviada"
+          "مشاركة حسابي": "Compartir mi cuenta",
+          "تم نسخ الرابط": "Enlace copiado",
+          "تعذّرت المشاركة": "No se pudo compartir",
+          "سجّل حسابًا أولًا لمشاركة حسابك": "Regístrate primero para compartir tu cuenta",
+          "تعذّر التحقق من اللاعب الآن": "No se pudo comprobar el jugador ahora"
         };
         var TX_FR = {
           "الإعدادات": "Paramètres",
@@ -8543,7 +8516,6 @@
           "نظرة عامة": "Aperçu",
           "اللاعبون": "Joueurs",
           "المحادثات": "Discussions",
-          "إرسال إشعار": "Envoyer une notification",
           "تحديات معلّقة": "Défis en attente",
           "ابحث عن لاعب بالاسم…": "Rechercher un joueur par nom…",
           "اسم المستخدم": "Nom d'utilisateur",
@@ -8563,11 +8535,6 @@
           "تعيين مسؤولًا": "Nommer administrateur",
           "إلغاء المسؤولية": "Retirer l'administration",
           "حذف اللاعب": "Supprimer le joueur",
-          "عنوان الإشعار": "Titre de la notification",
-          "نص الإشعار": "Texte de la notification",
-          "إلى من؟": "Pour qui ?",
-          "جميع اللاعبين": "Tous les joueurs",
-          "لاعب محدد": "Un joueur précis",
           "حسابك محظور": "Votre compte est bloqué",
           "تم حظر هذا الحساب من قبل إدارة اللعبة، ولا يمكنك اللعب أو التدريب حاليًا.": "Ce compte a été bloqué par l'administration du jeu et vous ne pouvez ni jouer ni vous entraîner pour le moment.",
           "حظر هذا اللاعب؟ لن يتمكن من اللعب أو التدريب.": "Bloquer ce joueur ? Il ne pourra ni jouer ni s'entraîner.",
@@ -8594,9 +8561,11 @@
           "تم إلغاء المسؤولية": "Rôle d'administrateur retiré",
           "تم تعيين المسؤول": "Administrateur nommé",
           "تم حذف الرسالة": "Message supprimé",
-          "أدخل عنوان الإشعار ونصه": "Saisissez le titre et le texte de la notification",
-          "أدخل اسم المستخدم": "Saisissez le nom d'utilisateur",
-          "تم إرسال الإشعار": "Notification envoyée"
+          "مشاركة حسابي": "Partager mon compte",
+          "تم نسخ الرابط": "Lien copié",
+          "تعذّرت المشاركة": "Partage impossible",
+          "سجّل حسابًا أولًا لمشاركة حسابك": "Inscris-toi d'abord pour partager ton compte",
+          "تعذّر التحقق من اللاعب الآن": "Impossible de vérifier le joueur pour le moment"
         };
 
         /* ---------- أنماط الجمل المركّبة (فيها أرقام أو أسماء) ---------- */
@@ -8644,7 +8613,8 @@
           [/^ملف (.+)$/, "$1's profile"],
           [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match vs $1 — press “Start match” when you're ready"],
           [/^أرسل (.+) طلب صداقة$/, "$1 sent you a friend request"],
-          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions of the week of $1 · The podium stays up until the next tournament is decided"]
+          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions of the week of $1 · The podium stays up until the next tournament is decided"],
+          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "Challenge me on RONDEX! https://rondex.web.app/?user=$1"]
         ];
 
         /* ---------- مقاطع بنيوية داخل جمل مركّبة أطول ---------- */
@@ -8737,7 +8707,8 @@
           [/^ملف (.+)$/, "Perfil de $1"],
           [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Combate contra $1 — pulsa «Iniciar combate» cuando estés listo"],
           [/^أرسل (.+) طلب صداقة$/, "$1 te envió una solicitud de amistad"],
-          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Campeones de la semana del $1 · El podio se mantiene hasta que se decida el próximo torneo"]
+          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Campeones de la semana del $1 · El podio se mantiene hasta que se decida el próximo torneo"],
+          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "¡Desafíame en RONDEX! https://rondex.web.app/?user=$1"]
         ];
         var TXF_ES = [
           [/المستوى (\d+)/g, "Nivel $1"],
@@ -8827,7 +8798,8 @@
           [/^ملف (.+)$/, "Profil de $1"],
           [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match contre $1 — appuie sur « Commencer le match » quand tu es prêt"],
           [/^أرسل (.+) طلب صداقة$/, "$1 vous a envoyé une demande d'ami"],
-          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions de la semaine du $1 · Le podium reste affiché jusqu'à la décision du prochain tournoi"]
+          [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions de la semaine du $1 · Le podium reste affiché jusqu'à la décision du prochain tournoi"],
+          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "Défie-moi sur RONDEX ! https://rondex.web.app/?user=$1"]
         ];
         var TXF_FR = [
           [/المستوى (\d+)/g, "Niveau $1"],
@@ -11636,6 +11608,8 @@
             pendingEmailPrompt = false;
             setTimeout(maybeShowAddEmailPrompt, 900);
           }
+          /* رابط ?user=<اسم>: يُفتح ملف اللاعب مرة واحدة بعد الدخول */
+          dlHandleUserParam();
         }
 
         /* ---------- ربط أزرار الشاشة الرئيسية ---------- */
@@ -11687,7 +11661,7 @@
           el("admConfirm").hidden = false;
         }
         function admSwitchTab(name) {
-          var tabs = { stats: "admTabStats", players: "admTabPlayers", emails: "admTabEmails", live: "admTabLive", chats: "admTabChats", notif: "admTabNotif" };
+          var tabs = { stats: "admTabStats", players: "admTabPlayers", emails: "admTabEmails", live: "admTabLive", chats: "admTabChats" };
           Object.keys(tabs).forEach(function (k) { var sec = el(tabs[k]); if (sec) sec.hidden = (k !== name); });
           var page = el("adminPage");
           if (page) page.querySelectorAll("[data-adm-tab]").forEach(function (b) {
@@ -11919,24 +11893,6 @@
               .catch(function () { admFail(); });
           });
         }
-        function admSendNotif() {
-          if (!fbDb) return;
-          var title = (el("admNotifTitle").value || "").trim();
-          var body = (el("admNotifBody").value || "").trim();
-          var target = el("admNotifTarget").value;
-          var key = (el("admNotifKey").value || "").trim().toLowerCase();
-          if (!title || !body) { showToast("أدخل عنوان الإشعار ونصه"); return; }
-          if (target === "one" && !key) { showToast("أدخل اسم المستخدم"); return; }
-          fbDb.collection("admin_notifications").add({
-            title: title, body: body,
-            target: target === "one" ? key : "all",
-            by: fbMyKey() || "",
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-          }).then(function () {
-            showToast("تم إرسال الإشعار");
-            el("admNotifTitle").value = ""; el("admNotifBody").value = ""; el("admNotifKey").value = "";
-          }).catch(function () { admFail(); });
-        }
         function admStopWatch() {
           var w = admWatch; admWatch = null;
           var wrap = el("admVideoWrap"); if (wrap) wrap.hidden = true;
@@ -12001,12 +11957,6 @@
             b.addEventListener("click", function () { admSwitchTab(b.getAttribute("data-adm-tab")); });
           });
           el("admSearch").addEventListener("input", admRenderPlayers);
-          el("admNotifTarget").addEventListener("change", function () {
-            var one = el("admNotifTarget").value === "one";
-            el("admNotifKey").hidden = !one;
-            el("admNotifKeyLab").hidden = !one;
-          });
-          el("admNotifSend").addEventListener("click", admSendNotif);
           el("admConfirmYes").addEventListener("click", function () {
             el("admConfirm").hidden = true;
             var cb = admConfirmCb; admConfirmCb = null;
@@ -14108,6 +14058,91 @@
         }
         el("puShareWinBtn").addEventListener("click", shareWinCard);
         el("wkShareWinBtn").addEventListener("click", shareWinCard);
+
+        /* ---------- مشاركة حسابي + رابط الدخول المباشر ?user= ----------
+           زر «مشاركة حسابي» في ورقة «ملفي» يشارك نصًا ينتهي برابط
+           rondex.web.app/?user=<اسم المستخدم> (الاسم آخر عنصر في الرابط).
+           وعند فتح رابط فيه ?user= يُفتح ملف ذلك اللاعب مرة واحدة بعد
+           الدخول (تسجيل أو ضيف) بنفس عرض الملف المعتاد، ثم يُنظَّف الرابط
+           حتى لا يعيد التحميل فتح الملف */
+        function shareMyAccount() {
+          var key = fbMyKey();
+          if (isGuest || !key) { showToast("سجّل حسابًا أولًا لمشاركة حسابك"); return; }
+          var text = "تحدَّني في RONDEX! https://rondex.web.app/?user=" + encodeURIComponent(key);
+          if (window.HALBA && HALBA.tr) { try { text = HALBA.tr(text); } catch (e) {} }
+          if (navigator.share) {
+            navigator.share({ title: "RONDEX", text: text }).catch(function (e) {
+              if (e && e.name === "AbortError") return;
+              shareCopyFallback(text);
+            });
+          } else shareCopyFallback(text);
+        }
+        function shareCopyFallback(text) {
+          function done() { showToast("تم نسخ الرابط"); }
+          function legacy() {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select();
+              document.execCommand("copy"); ta.remove(); done();
+            } catch (e) { showToast("تعذّرت المشاركة"); }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(legacy);
+          } else legacy();
+        }
+        el("profShare").addEventListener("click", shareMyAccount);
+        var dlUserHandled = false;
+        function dlHandleUserParam() {
+          if (dlUserHandled) return;
+          var raw = null;
+          try { raw = new URLSearchParams(location.search).get("user"); } catch (e) {}
+          if (!raw) return;
+          dlUserHandled = true;
+          try {
+            var u = new URL(location.href);
+            u.searchParams.delete("user");
+            history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+          } catch (e) {}
+          var norm = frDocKey(raw);
+          if (!norm) return;
+          setTimeout(function () {
+            if (!isGuest && fbMyKey() && norm === fbMyKey()) {
+              el("profName").textContent = accountName || "لاعب";
+              openSheet("profSheet");
+              return;
+            }
+            var known = null;
+            for (var i = 0; i < FR_PLAYERS.length; i++) {
+              if (FR_PLAYERS[i].key === norm) { known = FR_PLAYERS[i]; break; }
+            }
+            if (known) { openPlayerProfile(known, null); return; }
+            if (!fbDb) { showToast("لا يوجد لاعب بهذا الاسم"); return; }
+            fbDb.collection("players").doc(norm).get().then(function (snap) {
+              if (!snap || !snap.exists) { showToast("لا يوجد لاعب بهذا الاسم"); return; }
+              var d = snap.data() || {};
+              var seen = d.lastSeen && typeof d.lastSeen.toMillis === "function" ? d.lastSeen.toMillis() : 0;
+              openPlayerProfile({
+                name: d.displayName || d.name || norm,
+                key: norm,
+                xp: typeof d.xp === "number" ? d.xp : 0,
+                elo: typeof d.elo === "number" ? Math.round(d.elo) : null,
+                char: typeof d.character === "string" && d.character ? d.character : null,
+                cupChampWeek: typeof d.cupChampWeek === "string" ? d.cupChampWeek : null,
+                achTitle: typeof d.achTitle === "string" ? d.achTitle : null,
+                wins: typeof d.wins === "number" ? d.wins : null,
+                losses: typeof d.losses === "number" ? d.losses : null,
+                matches: typeof d.matches === "number" ? d.matches : null,
+                online: seen > 0 && (Date.now() - seen) < 3 * 60 * 1000,
+                friend: frMyFriends.indexOf(norm) !== -1,
+                reqIn: frMyReqIn.indexOf(norm) !== -1,
+                reqOut: frMyReqOut.indexOf(norm) !== -1,
+                fromSearch: true
+              }, null);
+            }).catch(function () { showToast("تعذّر التحقق من اللاعب الآن"); });
+          }, 1000);
+        }
 
         /* ---------- أفاتار البوت ثلاثي الأبعاد داخل لوحة المباراة ----------
            عارض صغير مستقل داخل صفحة الضغط: يحمّل شخصية البوت الجاهزة نفسها (VRM)
