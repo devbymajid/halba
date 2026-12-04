@@ -1614,6 +1614,21 @@
         font-family: inherit;
       }
       .me-logout:active { transform: translateY(1px); }
+      .me-share {
+        width: 100%;
+        margin-top: 14px;
+        min-height: 52px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ffb020, #ff7a00 55%, #ff5e3a);
+        color: #1a0d00;
+        box-shadow: 0 8px 22px rgba(255, 122, 0, 0.4);
+        font-size: 1.05rem;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .me-share:active { transform: translateY(1px); }
       .me-delete {
         width: 100%;
         margin-top: 10px;
@@ -4592,6 +4607,7 @@
               </button>
             </div>
 
+            <button type="button" class="me-share" id="meShare">مشاركة حسابي</button>
             <button type="button" class="me-logout" id="meLogout">تسجيل الخروج</button>
             <button type="button" class="me-delete" id="meDelete">حذف الحساب</button>
           </div>
@@ -14060,7 +14076,7 @@
         el("wkShareWinBtn").addEventListener("click", shareWinCard);
 
         /* ---------- مشاركة حسابي + رابط الدخول المباشر ?user= ----------
-           زر «مشاركة حسابي» في ورقة «ملفي» يشارك نصًا ينتهي برابط
+           زرا «مشاركة حسابي» في ورقة «ملفي» وقائمة «أنا» يشاركان نصًا ينتهي برابط
            rondex.web.app/?user=<اسم المستخدم> (الاسم آخر عنصر في الرابط).
            وعند فتح رابط فيه ?user= يُفتح ملف ذلك اللاعب مرة واحدة بعد
            الدخول (تسجيل أو ضيف) بنفس عرض الملف المعتاد، ثم يُنظَّف الرابط
@@ -14093,6 +14109,7 @@
           } else legacy();
         }
         el("profShare").addEventListener("click", shareMyAccount);
+        el("meShare").addEventListener("click", shareMyAccount);
         var dlUserHandled = false;
         function dlHandleUserParam() {
           if (dlUserHandled) return;
