@@ -3552,6 +3552,99 @@
       .wk-match { margin-top: 18px; }
       .wk-match[hidden] { display: none; }
 
+      /* ---------- تصميم A: مضمارا سباق في لوحة مباراة المشي/الجري ---------- */
+      #wkMatch {
+        position: static;
+        border-radius: 22px;
+        padding: 16px 16px 10px;
+        background: rgba(13, 10, 32, 0.62);
+        border-color: rgba(255, 255, 255, 0.13);
+      }
+      .wk-lane { margin-bottom: 14px; }
+      .wk-lane-head { display: flex; align-items: center; gap: 9px; }
+      .wk-ava {
+        width: 38px; height: 38px; border-radius: 50%; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 1.05rem; color: #fff;
+      }
+      .wk-ava.me { background: linear-gradient(135deg, #00e5ff, #0077ff); box-shadow: 0 0 14px rgba(0, 229, 255, 0.55); }
+      .wk-ava.bot { background: linear-gradient(135deg, #ff2e88, #a100f2); box-shadow: 0 0 14px rgba(255, 46, 136, 0.5); }
+      .wk-lane-nm {
+        display: flex; align-items: center; gap: 6px;
+        font-weight: 900; font-size: 1rem; white-space: nowrap; overflow: hidden;
+      }
+      .wk-lane-steps { margin-inline-start: auto; font-weight: 900; font-size: 1.15rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .wk-lane-steps small { font-size: 0.72rem; color: #b6b1da; font-weight: 700; }
+      .wk-lane-steps.me { color: #5ff2ff; text-shadow: 0 0 12px rgba(0, 229, 255, 0.5); }
+      .wk-lane-steps.bot { color: #ff7ab8; text-shadow: 0 0 12px rgba(255, 46, 136, 0.5); }
+      .wk-track { position: relative; height: 34px; margin-top: 6px; }
+      .wk-track-line {
+        position: absolute; top: 50%; inset-inline: 2px; height: 8px; margin-top: -4px;
+        border-radius: 999px; background: rgba(255, 255, 255, 0.10);
+      }
+      .wk-track-dash {
+        position: absolute; top: 50%; inset-inline: 2px; height: 2px; margin-top: -1px;
+        background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 10px, transparent 10px 20px);
+      }
+      .wk-fill { position: absolute; top: 50%; height: 8px; margin-top: -4px; border-radius: 999px; inset-inline-start: 2px; width: 0%; transition: width 0.25s ease; }
+      .wk-fill.me { background: linear-gradient(90deg, #0077ff, #00e5ff); box-shadow: 0 0 12px rgba(0, 229, 255, 0.65); }
+      .wk-fill.bot { background: linear-gradient(90deg, #a100f2, #ff2e88); box-shadow: 0 0 12px rgba(255, 46, 136, 0.6); }
+      .wk-runner {
+        position: absolute; top: 50%; width: 30px; height: 30px; margin-top: -15px; margin-inline-start: -15px;
+        inset-inline-start: 0%;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        transition: inset-inline-start 0.25s ease;
+      }
+      .wk-runner.me { background: #062a33; border: 2px solid #00e5ff; box-shadow: 0 0 16px rgba(0, 229, 255, 0.8); }
+      .wk-runner.bot { background: #33061d; border: 2px solid #ff2e88; box-shadow: 0 0 16px rgba(255, 46, 136, 0.75); }
+      .wk-flag { position: absolute; top: 50%; inset-inline-end: -2px; transform: translateY(-58%); }
+      .wk-start-dot {
+        position: absolute; top: 50%; inset-inline-start: 0; width: 8px; height: 8px; margin-top: -4px;
+        border-radius: 50%; background: rgba(255, 255, 255, 0.5);
+      }
+      /* ---------- بطاقة العداد الكبير: توهج المباراة + الهدف + شارة التقدم ---------- */
+      #walkSession:not(.wk-solo) .walk-steps b { color: #eafcff; text-shadow: 0 0 26px rgba(0, 229, 255, 0.75), 0 0 60px rgba(0, 229, 255, 0.35); }
+      .wk-steps-center .wk-lab { color: #b6b1da; }
+      #wkBigGoal { color: #fff; font-weight: 800; }
+      #wkBigGoal[hidden] { display: none; }
+      .wk-steps-center .wk-lead-pill {
+        display: flex; width: max-content; margin: 12px auto 0; align-items: center; gap: 6px;
+        background: rgba(0, 229, 255, 0.10); border: 1px solid rgba(0, 229, 255, 0.45);
+        color: #8ff6ff; font-weight: 900; font-size: 0.88rem;
+        padding: 6px 14px; border-radius: 999px;
+      }
+      .wk-steps-center .wk-lead-pill.behind { background: rgba(255, 46, 136, 0.10); border-color: rgba(255, 46, 136, 0.45); color: #ff9ec7; }
+      .wk-steps-center .wk-lead-pill[hidden] { display: none; }
+      /* ---------- تصميم C: تدريب فردي — حلقة تقدم وإحصائيات نظيفة ---------- */
+      .wk-ring { display: none; overflow: visible; }
+      .wk-ring-track { stroke: rgba(255, 255, 255, 0.08); }
+      .wk-ring-prog {
+        stroke: url(#wkRingGrad); stroke-linecap: round;
+        filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.85)) drop-shadow(0 0 26px rgba(0, 229, 255, 0.4));
+        transition: stroke-dashoffset 0.25s ease;
+      }
+      #walkSession.wk-solo .walk-steps {
+        position: relative; height: 268px;
+        background: transparent; border: none; padding: 0; margin-top: 26px;
+      }
+      #walkSession.wk-solo .wk-ring { display: block; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); }
+      #walkSession.wk-solo .wk-steps-center {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+      }
+      #walkSession.wk-solo .walk-steps b { color: #f2feff; text-shadow: 0 0 30px rgba(0, 229, 255, 0.8), 0 0 70px rgba(0, 229, 255, 0.4); }
+      #walkSession.wk-solo .walk-grid {
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        padding: 16px 0; margin-top: 26px;
+      }
+      #walkSession.wk-solo .walk-grid > div { background: transparent; border: none; border-radius: 0; padding: 0 4px; }
+      #walkSession.wk-solo .walk-grid > div + div { border-inline-start: 1px solid rgba(255, 255, 255, 0.09); }
+      #walkSession.wk-solo .walk-grid b { color: #fff; font-size: 1.3rem; }
+      #walkSession.wk-solo .walk-grid > div:last-child b { color: #ffd9ae; }
+      #walkSession.wk-solo .walk-grid span { color: #8f89bd; font-size: 0.74rem; }
+      #walkSession.wk-solo .pu-finish { background: transparent; border: 1.5px solid rgba(255, 255, 255, 0.2); color: #d9d4ff; }
+
       /* ---------- ملف اللاعب: ورقة منبثقة فوق ورقة الأصدقاء فيها أفاتاره ثلاثي الأبعاد ---------- */
       .fr-row { cursor: pointer; }
       .fr-row:active { background: #372a75; }
@@ -5623,26 +5716,56 @@
             </div>
 
             <div id="walkSession" hidden>
-              <!-- لوحة مباراة المشي/الجري: شريطا الخطوات جنبًا إلى جنب -->
+              <!-- لوحة مباراة المشي/الجري: مضمارا سباق (تصميم A) — عدّاء متوهج يتحرك على المضمار لكل لاعب -->
               <div class="pu-match wk-match" id="wkMatch" hidden>
-                <div class="pm-bars">
-                  <div class="pm-side">
-                    <span class="pm-nm"><span id="wkMyName">أنت</span><span id="wkMyRank"></span></span>
-                    <span class="pm-reps"><b id="wkMySteps">0</b> <small id="wkMyGoal">/ 300 خطوة</small></span>
-                    <div class="pm-bar"><div class="pm-fill me" id="wkMyBar"></div></div>
+                <div class="wk-lane">
+                  <div class="wk-lane-head">
+                    <span class="wk-ava me" id="wkMyAva">أ</span>
+                    <span class="wk-lane-nm"><span id="wkMyName">أنت</span><span id="wkMyRank"></span></span>
+                    <span class="wk-lane-steps me"><b id="wkMySteps">0</b> <small id="wkMyGoal">/ 300 خطوة</small></span>
                   </div>
-                  <span class="pm-vs">VS</span>
-                  <div class="pm-side">
-                    <span class="pm-nm"><span id="wkOppName">الخصم</span><span id="wkOppRank"></span></span>
-                    <span class="pm-reps"><b id="wkOppSteps">0</b> <small id="wkOppGoal">/ 300 خطوة</small></span>
-                    <div class="pm-bar"><div class="pm-fill bot" id="wkOppBar"></div></div>
+                  <div class="wk-track">
+                    <div class="wk-track-line"></div>
+                    <div class="wk-track-dash"></div>
+                    <div class="wk-fill me" id="wkMyBar"></div>
+                    <div class="wk-start-dot"></div>
+                    <span class="wk-runner me" id="wkMyRunner"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="15" cy="4" r="2.2" fill="#5ff2ff"/><path d="M13 8l-3 4 3 3-1 5M10 12l-3 2M13 15l3 2 1 4" stroke="#5ff2ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="wk-flag"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M5 4h13l-3 4 3 4H5z" fill="#fff"/><path d="M5 4h4.3v4H5zM13.7 4H18l-1.5 2 1.5 2h-4.3zM9.3 8h4.4v4H9.3z" fill="#111"/></svg></span>
+                  </div>
+                </div>
+                <div class="wk-lane">
+                  <div class="wk-lane-head">
+                    <span class="wk-ava bot" id="wkOppAva">خ</span>
+                    <span class="wk-lane-nm"><span id="wkOppName">الخصم</span><span id="wkOppRank"></span></span>
+                    <span class="wk-lane-steps bot"><b id="wkOppSteps">0</b> <small id="wkOppGoal">/ 300 خطوة</small></span>
+                  </div>
+                  <div class="wk-track">
+                    <div class="wk-track-line"></div>
+                    <div class="wk-track-dash"></div>
+                    <div class="wk-fill bot" id="wkOppBar"></div>
+                    <div class="wk-start-dot"></div>
+                    <span class="wk-runner bot" id="wkOppRunner"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="15" cy="4" r="2.2" fill="#ff7ab8"/><path d="M13 8l-3 4 3 3-1 5M10 12l-3 2M13 15l3 2 1 4" stroke="#ff7ab8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="wk-flag"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M5 4h13l-3 4 3 4H5z" fill="#fff"/><path d="M5 4h4.3v4H5zM13.7 4H18l-1.5 2 1.5 2h-4.3zM9.3 8h4.4v4H9.3z" fill="#111"/></svg></span>
                   </div>
                 </div>
                 <p class="pm-goal" id="wkMatchGoal">الأول إلى 300 خطوة يفوز</p>
               </div>
               <div class="walk-steps">
-                <b id="walkSteps">0</b>
-                <span>خطوة</span>
+                <svg class="wk-ring" id="wkSoloRing" width="252" height="252" viewBox="0 0 252 252" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="wkRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0077ff"/>
+                      <stop offset="100%" stop-color="#00e5ff"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="wk-ring-track" cx="126" cy="126" r="110" fill="none" stroke-width="10"/>
+                  <circle class="wk-ring-prog" id="wkRingProg" cx="126" cy="126" r="110" fill="none" stroke-width="10" stroke-dasharray="691.15" stroke-dashoffset="691.15" transform="rotate(-90 126 126)"/>
+                </svg>
+                <div class="wk-steps-center">
+                  <b id="walkSteps">0</b>
+                  <span class="wk-lab">خطوة</span><span id="wkBigGoal" hidden> / 300</span>
+                  <span class="wk-lead-pill" id="wkLeadPill" hidden>تعادل الآن</span>
+                </div>
               </div>
               <div class="walk-grid">
                 <div><b id="walkDist">0.00</b><span>المسافة (كم)</span></div>
@@ -6871,6 +6994,7 @@
           "الأول إلى 600 خطوة": "First to 600 steps",
           "الأول إلى 300 خطوة يفوز": "First to 300 steps wins",
           "الأول إلى 600 خطوة يفوز": "First to 600 steps wins",
+          "تعادل الآن": "Tied now",
           "رجوع": "Back",
           "ابدأ التحدي": "Start challenge",
           "لا يوجد أصدقاء حقيقيون بعد — أضف أصدقاء من صفحة الأصدقاء أولًا": "No real friends yet — add friends from the Friends page first",
@@ -7526,6 +7650,7 @@
           "الأول إلى 600 خطوة": "El primero en llegar a 600 pasos",
           "الأول إلى 300 خطوة يفوز": "Gana el primero en llegar a 300 pasos",
           "الأول إلى 600 خطوة يفوز": "Gana el primero en llegar a 600 pasos",
+          "تعادل الآن": "Empate ahora",
           "ابدأ التحدي": "Iniciar desafío",
           "لا يوجد أصدقاء حقيقيون بعد — أضف أصدقاء من صفحة الأصدقاء أولًا": "Aún no tienes amigos reales — añade amigos primero desde la página de Amigos",
           "تحديات واردة": "Desafíos entrantes",
@@ -8179,6 +8304,7 @@
           "الأول إلى 600 خطوة": "Le premier à 600 pas",
           "الأول إلى 300 خطوة يفوز": "Le premier à 300 pas gagne",
           "الأول إلى 600 خطوة يفوز": "Le premier à 600 pas gagne",
+          "تعادل الآن": "Égalité pour l'instant",
           "ابدأ التحدي": "Lancer le défi",
           "لا يوجد أصدقاء حقيقيون بعد — أضف أصدقاء من صفحة الأصدقاء أولًا": "Pas encore d'amis réels — ajoute d'abord des amis depuis la page Amis",
           "تحديات واردة": "Défis entrants",
@@ -8630,7 +8756,9 @@
           [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match vs $1 — press “Start match” when you're ready"],
           [/^أرسل (.+) طلب صداقة$/, "$1 sent you a friend request"],
           [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions of the week of $1 · The podium stays up until the next tournament is decided"],
-          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "Challenge me on RONDEX! https://rondex.web.app/?user=$1"]
+          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "Challenge me on RONDEX! https://rondex.web.app/?user=$1"],
+          [/^أنت متقدم بـ (\d+) خطوة$/, "You're ahead by $1 steps"],
+          [/^الخصم متقدم بـ (\d+) خطوة$/, "Opponent ahead by $1 steps"]
         ];
 
         /* ---------- مقاطع بنيوية داخل جمل مركّبة أطول ---------- */
@@ -8724,7 +8852,9 @@
           [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Combate contra $1 — pulsa «Iniciar combate» cuando estés listo"],
           [/^أرسل (.+) طلب صداقة$/, "$1 te envió una solicitud de amistad"],
           [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Campeones de la semana del $1 · El podio se mantiene hasta que se decida el próximo torneo"],
-          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "¡Desafíame en RONDEX! https://rondex.web.app/?user=$1"]
+          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "¡Desafíame en RONDEX! https://rondex.web.app/?user=$1"],
+          [/^أنت متقدم بـ (\d+) خطوة$/, "Vas ganando por $1 pasos"],
+          [/^الخصم متقدم بـ (\d+) خطوة$/, "El rival va ganando por $1 pasos"]
         ];
         var TXF_ES = [
           [/المستوى (\d+)/g, "Nivel $1"],
@@ -8815,7 +8945,9 @@
           [/^مباراة ضد (.+) — اضغط «بدء المباراة» حين تكون جاهزًا$/, "Match contre $1 — appuie sur « Commencer le match » quand tu es prêt"],
           [/^أرسل (.+) طلب صداقة$/, "$1 vous a envoyé une demande d'ami"],
           [/^أبطال أسبوع (.+) · تبقى المنصة معروضة حتى تُحسم البطولة التالية$/, "Champions de la semaine du $1 · Le podium reste affiché jusqu'à la décision du prochain tournoi"],
-          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "Défie-moi sur RONDEX ! https://rondex.web.app/?user=$1"]
+          [/^تحدَّني في RONDEX! https:\/\/rondex\.web\.app\/\?user=(.+)$/, "Défie-moi sur RONDEX ! https://rondex.web.app/?user=$1"],
+          [/^أنت متقدم بـ (\d+) خطوة$/, "Tu mènes de $1 pas"],
+          [/^الخصم متقدم بـ (\d+) خطوة$/, "L'adversaire mène de $1 pas"]
         ];
         var TXF_FR = [
           [/المستوى (\d+)/g, "Niveau $1"],
@@ -13707,16 +13839,30 @@
         function wkMatchResetUi() {
           var panel = el("wkMatch");
           var m = wk.match;
-          if (!m) { if (panel) panel.hidden = true; return; }
+          var sess = el("walkSession");
+          var bigGoal = el("wkBigGoal"), lead = el("wkLeadPill");
+          if (!m) {
+            if (panel) panel.hidden = true;
+            if (sess) sess.classList.add("wk-solo");
+            if (bigGoal) bigGoal.hidden = true;
+            if (lead) lead.hidden = true;
+            return;
+          }
           if (panel) panel.hidden = false;
+          if (sess) sess.classList.remove("wk-solo");
           el("wkMyName").textContent = accountName || "أنت";
           el("wkOppName").textContent = m.bot.name;
+          var myAva = el("wkMyAva"), oppAva = el("wkOppAva");
+          if (myAva) myAva.textContent = (accountName || "أنت").charAt(0);
+          if (oppAva) oppAva.textContent = (m.bot.name || "؟").charAt(0);
           fillRankBadge(el("wkMyRank"), myElo, false);
           fillRankBadge(el("wkOppRank"), lbElo(m.bot), false);
           var goal = "/ " + m.target + " خطوة";
           el("wkMyGoal").textContent = goal;
           el("wkOppGoal").textContent = goal;
           el("wkMatchGoal").textContent = "الأول إلى " + m.target + " خطوة يفوز";
+          if (bigGoal) { bigGoal.textContent = " / " + m.target; bigGoal.hidden = false; }
+          if (lead) lead.hidden = false;
           wkMatchUi();
         }
         function wkMatchUi() {
@@ -13724,8 +13870,19 @@
           if (!m) return;
           el("wkMySteps").textContent = wk.steps;
           el("wkOppSteps").textContent = m.botSteps;
-          el("wkMyBar").style.width = Math.min(100, wk.steps / m.target * 100) + "%";
-          el("wkOppBar").style.width = Math.min(100, m.botSteps / m.target * 100) + "%";
+          var myPct = Math.min(100, wk.steps / m.target * 100);
+          var oppPct = Math.min(100, m.botSteps / m.target * 100);
+          el("wkMyBar").style.width = myPct + "%";
+          el("wkOppBar").style.width = oppPct + "%";
+          var myRun = el("wkMyRunner"), oppRun = el("wkOppRunner");
+          if (myRun) myRun.style.insetInlineStart = myPct + "%";
+          if (oppRun) oppRun.style.insetInlineStart = oppPct + "%";
+          var lead = el("wkLeadPill");
+          if (lead) {
+            var diff = wk.steps - m.botSteps;
+            lead.textContent = diff > 0 ? "أنت متقدم بـ " + diff + " خطوة" : (diff < 0 ? "الخصم متقدم بـ " + (-diff) + " خطوة" : "تعادل الآن");
+            lead.classList.toggle("behind", diff < 0);
+          }
         }
         function wkMatchBegin() {
           var m = wk.match;
@@ -14521,6 +14678,8 @@
         }
         function wkUpdateUi() {
           el("walkSteps").textContent = wk.steps;
+          var ring = el("wkRingProg");
+          if (ring) ring.style.strokeDashoffset = (691.15 * (1 - (wk.steps % 100) / 100)).toFixed(1);
           el("walkDist").textContent = (wk.steps * WK_STRIDE[wk.mode || "walk"] / 1000).toFixed(2);
           el("walkTime").textContent = puFmtTime(wk.elapsed);
           el("walkXp").textContent = "+" + wk.sessionXp;
